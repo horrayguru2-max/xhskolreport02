@@ -1,4 +1,5 @@
 function calcAverages(posts) {
+  if (posts.length === 0) return { avg_likes: 0, avg_collections: 0, avg_comments: 0 };
   const n = posts.length;
   return {
     avg_likes: posts.reduce((s, p) => s + p.likes, 0) / n,
@@ -20,6 +21,7 @@ function calcSaveLikeRatio(posts) {
 }
 
 function calcViralRate(posts, threshold = 1000) {
+  if (posts.length === 0) return 0;
   return posts.filter(p => p.likes >= threshold).length / posts.length;
 }
 
@@ -32,9 +34,10 @@ function calcStabilityScore(posts) {
 }
 
 function calcAdDensity(posts) {
+  if (posts.length === 0) return 0;
   const adKeywords = ['#广告', '#合作', '#sponsored', '推广', '品牌合作'];
   return posts.filter(p =>
-    adKeywords.some(kw => p.title.toLowerCase().includes(kw.toLowerCase()))
+    p.title && adKeywords.some(kw => p.title.toLowerCase().includes(kw.toLowerCase()))
   ).length / posts.length;
 }
 

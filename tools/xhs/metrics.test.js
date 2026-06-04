@@ -27,6 +27,13 @@ describe('calcAverages', () => {
     expect(result.avg_collections).toBeCloseTo(534, 0);
     expect(result.avg_comments).toBeCloseTo(32.1, 0);
   });
+
+  test('returns zero averages for empty array', () => {
+    const result = calcAverages([]);
+    expect(result.avg_likes).toBe(0);
+    expect(result.avg_collections).toBe(0);
+    expect(result.avg_comments).toBe(0);
+  });
 });
 
 describe('calcEngagementRate', () => {
@@ -62,6 +69,10 @@ describe('calcViralRate', () => {
     // likes >= 500: 1200, 800, 500, 2100, 950, 670 = 6/10
     expect(calcViralRate(samplePosts, 500)).toBe(0.6);
   });
+
+  test('returns 0 for empty array', () => {
+    expect(calcViralRate([])).toBe(0);
+  });
 });
 
 describe('calcStabilityScore', () => {
@@ -89,5 +100,14 @@ describe('calcAdDensity', () => {
   test('returns 0 when no ad keywords present', () => {
     const cleanPosts = samplePosts.map(p => ({ ...p, title: '普通标题' }));
     expect(calcAdDensity(cleanPosts)).toBe(0);
+  });
+
+  test('returns 0 for empty array', () => {
+    expect(calcAdDensity([])).toBe(0);
+  });
+
+  test('handles posts with null title gracefully', () => {
+    const posts = [{ title: null, likes: 100, collections: 50, comments: 5 }];
+    expect(calcAdDensity(posts)).toBe(0);
   });
 });
