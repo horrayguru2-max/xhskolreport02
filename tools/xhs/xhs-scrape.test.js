@@ -147,3 +147,37 @@ describe('parseUserPosts', () => {
     expect(() => parseUserPosts({ success: false, code: -301 })).toThrow('Session expired');
   });
 });
+
+const { parseBatchFile } = require('./xhs-scrape');
+
+describe('parseBatchFile', () => {
+  const origExists = fs.existsSync.bind(fs);
+  const origRead = fs.readFileSync.bind(fs);
+  afterEach(() => { fs.existsSync = origExists; fs.readFileSync = origRead; });
+
+  test('returns URLs from file', () => {
+    fs.existsSync = () => true;
+    fs.readFileSync = () => [
+      'https://www.xiaohongshu.com/user/profile/aaa',
+      'https://www.xiaohongshu.com/user/profile/bbb',
+    ].join('\n');
+    expect(parseBatchFile('urls.txt')).toHaveLength(2);
+  });
+
+  test('ignores blank lines', () => {
+    fs.existsSync = () => true;
+    fs.readFileSync = () => 'https://www.xiaohongshu.com/user/profile/aaa\n\n  \n';
+    expect(parseBatchFile('urls.txt')).toHaveLength(1);
+  });
+
+  test('ignores lines starting with #', () => {
+    fs.existsSync = () => true;
+    fs.readFileSync = () => '# comment\nhttps://www.xiaohongshu.com/user/profile/aaa';
+    expect(parseBatchFile('urls.txt')).toHaveLength(1);
+  });
+
+  test('throws if file not found', () => {
+    fs.existsSync = () => false;
+    expect(() => parseBatchFile('missing.txt')).toThrow('not found');
+  });
+});

@@ -86,4 +86,80 @@ async function fetchUserPosts(userId, cookie) {
   return parseUserPosts(json);
 }
 
-module.exports = { loadCookie, extractUserId, parseUserInfo, parseUserPosts, fetchUserInfo, fetchUserPosts };
+function parseBatchFile(filePath) {
+  if (!fs.existsSync(filePath)) throw new Error(`Batch file not found: ${filePath}`);
+  return fs.readFileSync(filePath, 'utf-8')
+    .split('\n')
+    .map(l => l.trim())
+    .filter(l => l && !l.startsWith('#'));
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function randomDelay() { return sleep(1000 + Math.random() * 1000); }
+
+async function scrapeOne(profileUrl, cookie) {
+  const userId = extractUserId(profileUrl);
+  const profile = await fetchUserInfo(userId, cookie);
+  profile.profile_url = profileUrl;
+  const posts = await fetchUserPosts(userId, cookie);
+  return { profile, posts, scraped_at: new Date().toISOString() };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+
+  if (args.length === 0 || args[0] === '--help') {
+    process.stderr.write('Usage:\n');
+    process.stderr.write('  node xhs-scrape.js <profile_url>\n');
+    process.stderr.write('  node xhs-scrape.js --file urls.txt\n');
+    process.exit(0);
+  }
+
+  let cookie;
+  try {
+    cookie = loadCookie();
+  } catch (e) {
+    process.stderr.write(`ERROR: ${e.message}\n`);
+    process.exit(1);
+  }
+
+  if (args[0] === '--file') {
+    const filePath = args[1];
+    if (!filePath) {
+      process.stderr.write('ERROR: --file requires a path argument\n');
+      process.exit(1);
+    }
+    let urls;
+    try {
+      urls = parseBatchFile(filePath);
+    } catch (e) {
+      process.stderr.write(`ERROR: ${e.message}\n`);
+      process.exit(1);
+    }
+    process.stderr.write(`Batch: ${urls.length} URLs\n`);
+    const results = [];
+    for (let i = 0; i < urls.length; i++) {
+      process.stderr.write(`[${i + 1}/${urls.length}] ${urls[i]}\n`);
+      try {
+        results.push(await scrapeOne(urls[i], cookie));
+      } catch (e) {
+        process.stderr.write(`  ERROR: ${e.message}\n`);
+        results.push({ error: e.message, profile_url: urls[i] });
+      }
+      if (i < urls.length - 1) await randomDelay();
+    }
+    process.stdout.write(JSON.stringify(results, null, 2) + '\n');
+  } else {
+    try {
+      const result = await scrapeOne(args[0], cookie);
+      process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+    } catch (e) {
+      process.stderr.write(`ERROR: ${e.message}\n`);
+      process.exit(1);
+    }
+  }
+}
+
+module.exports = { loadCookie, extractUserId, parseUserInfo, parseUserPosts, fetchUserInfo, fetchUserPosts, parseBatchFile };
+
+if (require.main === module) main();
