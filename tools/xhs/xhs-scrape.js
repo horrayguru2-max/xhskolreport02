@@ -21,4 +21,55 @@ function extractUserId(profileUrl) {
   return match[1];
 }
 
-module.exports = { loadCookie, extractUserId };
+function parseCount(text) {
+  if (!text) return 0;
+  const clean = String(text).replace(/,/g, '').replace(/\+/g, '').trim();
+  if (clean.includes('万')) return Math.round(parseFloat(clean) * 10000);
+  if (clean.includes('千')) return Math.round(parseFloat(clean) * 1000);
+  const n = parseInt(clean, 10);
+  return isNaN(n) ? 0 : n;
+}
+
+function checkSuccess(json) {
+  if (json.success) return;
+  const code = json.code;
+  if (code === -301 || code === -100 || code === -200 || code === -3) {
+    throw new Error('Session expired. Re-copy cookie from browser DevTools.');
+  }
+  throw new Error(`API error code ${code}: ${JSON.stringify(json)}`);
+}
+
+function parseUserInfo(json) {
+  checkSuccess(json);
+  const d = json.data;
+  const interactions = d.interactions || [];
+  const fans = interactions.find(i => i.type === 'fans');
+  const follows = interactions.find(i => i.type === 'follows');
+  const interaction = interactions.find(i => i.type === 'interaction');
+  return {
+    username: d.basic_info?.nickname || '',
+    followers: parseCount(fans?.count),
+    following: parseCount(follows?.count),
+    total_likes: parseCount(interaction?.count),
+    bio: d.basic_info?.desc || '',
+    verified: (d.official_verify?.type ?? -1) >= 0,
+  };
+}
+
+function parseUserPosts(json) {
+  checkSuccess(json);
+  return (json.data.notes || []).map(note => ({
+    title: note.display_title || '',
+    type: note.type === 'video' ? '视频' : '图文',
+    date: new Date(note.time).toISOString().split('T')[0],
+    likes: parseCount(note.interact_info?.liked_count),
+    collections: parseCount(note.interact_info?.collected_count),
+    comments: parseCount(note.interact_info?.comment_count),
+    shares: note.interact_info?.share_count != null
+      ? parseCount(note.interact_info.share_count)
+      : null,
+    url: `https://www.xiaohongshu.com/explore/${note.note_id}`,
+  }));
+}
+
+module.exports = { loadCookie, extractUserId, parseUserInfo, parseUserPosts };
