@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { get } = require('./xhs-sign');
 
 const COOKIE_PATH = path.join(__dirname, 'cookie.txt');
 
@@ -72,4 +73,17 @@ function parseUserPosts(json) {
   }));
 }
 
-module.exports = { loadCookie, extractUserId, parseUserInfo, parseUserPosts };
+async function fetchUserInfo(userId, cookie) {
+  const json = await get(`/api/sns/web/v1/user/otherinfo?target_user_id=${userId}`, cookie);
+  return parseUserInfo(json);
+}
+
+async function fetchUserPosts(userId, cookie) {
+  const json = await get(
+    `/api/sns/web/v1/user_posted?user_id=${userId}&cursor=&num=30&image_formats=jpg,webp,avif`,
+    cookie
+  );
+  return parseUserPosts(json);
+}
+
+module.exports = { loadCookie, extractUserId, parseUserInfo, parseUserPosts, fetchUserInfo, fetchUserPosts };
