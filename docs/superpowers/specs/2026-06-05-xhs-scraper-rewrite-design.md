@@ -100,6 +100,27 @@ const match = profileUrl.match(/user\/profile\/([a-f0-9]+)/);
 
 ---
 
+## Batch Mode
+
+**Single URL (unchanged):**
+```
+node xhs-scrape.js <profile_url>
+→ outputs single JSON object to stdout
+```
+
+**Batch mode:**
+```
+node xhs-scrape.js --file urls.txt
+→ urls.txt: one profile URL per line, blank lines and # comments ignored
+→ outputs JSON array to stdout
+```
+
+- 1–2 second random delay between each request
+- If one URL fails, record error and continue; failed entries include `{ "error": "...", "profile_url": "..." }`
+- Progress printed to stderr: `[3/20] Scraping https://...`
+
+---
+
 ## Output Format
 
 Identical to current scraper output (no downstream changes needed):
