@@ -1,15 +1,12 @@
 {
   "name": "xhs-tools",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "test": "jest",
-    "login": "node xhs-login.js",
     "scrape": "node xhs-scrape.js"
   },
-  "dependencies": {
-    "playwright": "^1.44.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "jest": "^29.7.0"
   }
