@@ -1,0 +1,26 @@
+<h2>小红书 KOL 分析工具 — 选择方式</h2>
+<p class="subtitle">你要什么类型的 app？</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>单文件 HTML（推荐）</h3>
+      <p>一个 .html 文件，双击用浏览器打开，无需安装任何东西。填完数据后点击分析，把结果复制给 Claude 分析。适合 23 个账号批量填写，支持保存草稿。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>本地 Node.js 网页 app</h3>
+      <p>更强大的后端，可以直接调用分析逻辑，自动生成报告。需要运行 <code>node server.js</code> 启动，数据保存在本地 JSON 文件。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Excel / CSV 模板</h3>
+      <p>提供一个标准化的数据模板，你在 Excel 填写，然后把表格内容粘贴给 Claude 批量分析所有 23 个账号。最简单，无需任何技术。</p>
+    </div>
+  </div>
+</div>
