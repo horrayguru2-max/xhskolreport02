@@ -71,6 +71,7 @@
   .save-indicator { font-size: 12px; color: #94a3b8; margin-left: auto; }
   .save-indicator.saving { color: #f59e0b; }
   .save-indicator.saved { color: #10b981; }
+  .save-indicator.error { color: #ef4444; }
   .del-btn { padding: 7px 12px; border: 1px solid #fca5a5; background: #fff; color: #ef4444; border-radius: 6px; font-size: 12px; cursor: pointer; }
   .del-btn:hover { background: #fef2f2; }
   .next-btn { padding: 7px 14px; background: #f1f5f9; color: #64748b; border: none; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
@@ -165,7 +166,12 @@ let saveTimer = null;
 
 // ── Init ──────────────────────────────────────────────
 async function init() {
-  influencers = await fetch('/api/influencers').then(r => r.json());
+  try {
+    influencers = await fetch('/api/influencers').then(r => r.json());
+  } catch (err) {
+    showToast('加载失败，请刷新页面');
+    return;
+  }
   renderList();
   if (influencers.length > 0) selectAccount(influencers[0].id);
 }
@@ -197,6 +203,7 @@ function isFilled(inf) {
 // ── Select account ────────────────────────────────────
 function selectAccount(id) {
   currentId = id;
+  clearTimeout(saveTimer);
   const inf = influencers.find(x => x.id === id);
   if (!inf) return;
 
@@ -252,11 +259,18 @@ async function saveNow() {
     posts,
   };
 
-  const updated = await fetch(`/api/influencers/${currentId}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  }).then(r => r.json());
+  let updated;
+  try {
+    updated = await fetch(`/api/influencers/${currentId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }).then(r => r.json());
+  } catch (err) {
+    setSaveIndicator('error');
+    showToast('保存失败，请重试');
+    return;
+  }
 
   const idx = influencers.findIndex(x => x.id === currentId);
   if (idx !== -1) influencers[idx] = updated;
@@ -267,16 +281,24 @@ async function saveNow() {
 function setSaveIndicator(state) {
   const el = document.getElementById('saveIndicator');
   el.className = 'save-indicator ' + state;
-  el.textContent = state === 'saving' ? '保存中...' : '已自动保存';
+  if (state === 'saving') el.textContent = '保存中...';
+  else if (state === 'error') el.textContent = '保存失败';
+  else el.textContent = '已自动保存';
 }
 
 // ── Add / Delete ──────────────────────────────────────
 async function addAccount() {
-  const created = await fetch('/api/influencers', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: '新账号' }),
-  }).then(r => r.json());
+  let created;
+  try {
+    created = await fetch('/api/influencers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: '新账号' }),
+    }).then(r => r.json());
+  } catch (err) {
+    showToast('添加失败，请重试');
+    return;
+  }
   influencers.push(created);
   renderList();
   selectAccount(created.id);
