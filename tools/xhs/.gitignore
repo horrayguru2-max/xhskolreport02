@@ -1,2 +1,6 @@
+cookie.txt
 cookies.json
+browser-state.json
+browser-profile/
+chrome-user-data/
 node_modules/
