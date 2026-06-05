@@ -32,6 +32,7 @@ function get(urlPath, cookie) {
         }
       });
     });
+    req.setTimeout(15000, () => { req.destroy(new Error('Request timed out after 15s')); });
     req.on('error', reject);
     req.end();
   });
