@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XHS KOL 分析报告 · 2026-06-12</title>
+<style>
+:root {
+  --dark: #0D1B2A;
+  --blue: #1565C0;
+  --cyan: #00B4D8;
+  --green: #16A34A;
+  --yellow: #D97706;
+  --red: #DC2626;
+  --purple: #7C3AED;
+  --bg: #F0F4F8;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #0D1B2A 0%, #1565C0 100%);
+  color: white;
+  padding: 32px 24px 28px;
+}
+.header-inner { max-width: 1100px; margin: 0 auto; }
+.brand-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.brand-logo {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #90E0EF;
+}
+.brand-title { font-size: 20px; font-weight: 600; }
+.brand-sub { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+.stats-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.stat-chip {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+}
+.stat-chip strong { color: #90E0EF; }
+
+/* SECTIONS */
+.section { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+.section-title {
+  font-size: 16px; font-weight: 700; color: var(--dark);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+.section-title::before {
+  content: ''; display: inline-block;
+  width: 4px; height: 18px;
+  background: var(--blue); border-radius: 2px;
+}
+
+/* LEGEND */
+.ranking-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+}
+.legend { display: flex; gap: 16px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* KOL CARDS */
+.kol-grid { display: flex; flex-direction: column; gap: 12px; }
+
+.kol-card {
+  background: var(--card);
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+.kol-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); }
+.kol-card.no-data { opacity: 0.75; }
+
+.kol-main { display: flex; align-items: stretch; }
+
+/* Rank badge */
+.rank-col {
+  width: 60px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 16px 8px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+}
+.rank-num { font-size: 22px; font-weight: 800; color: var(--muted); line-height: 1; }
+.rank-medal { font-size: 18px; line-height: 1; }
+.rank-badge {
+  margin-top: 6px;
+  font-size: 9px; font-weight: 700;
+  padding: 2px 5px; border-radius: 4px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.badge-top { background: #DBEAFE; color: #1D4ED8; }
+.badge-mid { background: #FEF9C3; color: #854D0E; }
+.badge-low { background: #FEE2E2; color: #991B1B; }
+.badge-na  { background: #F1F5F9; color: #64748B; }
+
+/* Info col */
+.info-col { flex: 1; padding: 14px 16px; min-width: 0; }
+.kol-header { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.kol-name { font-size: 16px; font-weight: 700; color: var(--dark); }
+.kol-name a { color: inherit; }
+.kol-name a:hover { color: var(--blue); text-decoration: none; }
+.given-name-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #FFF7ED; border: 1px solid #FDBA74;
+  border-radius: 10px; padding: 2px 9px; margin-top: 4px;
+  font-size: 11.5px; font-weight: 700; color: #9A3412;
+}
+.given-name-badge .rn-label {
+  font-size: 10px; font-weight: 500; color: #C2410C;
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+.kol-bio {
+  font-size: 12px; color: var(--muted); margin-bottom: 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 540px;
+}
+
+/* Metrics row */
+.metrics-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.metric { display: flex; flex-direction: column; gap: 2px; }
+.metric-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.metric-value { font-size: 15px; font-weight: 700; line-height: 1; }
+.er-high   { color: var(--green); }
+.er-mid    { color: var(--yellow); }
+.er-low    { color: var(--red); }
+.er-na     { color: var(--muted); }
+.stab-good { color: var(--green); }
+.stab-ok   { color: var(--yellow); }
+.stab-bad  { color: var(--red); }
+
+/* ER bar */
+.er-bar-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.er-bar-track { flex: 1; height: 6px; background: #E2E8F0; border-radius: 3px; max-width: 200px; }
+.er-bar-fill  { height: 100%; border-radius: 3px; }
+
+/* Analysis */
+.analysis-text {
+  font-size: 12.5px; color: #334155; line-height: 1.65;
+  border-top: 1px solid var(--border);
+  padding-top: 10px; margin-top: 2px;
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; padding: 3px 8px; border-radius: 6px;
+  margin-top: 6px; margin-right: 4px;
+}
+.chip-warn  { background:#FEF3C7; border:1px solid #FCD34D; color:#92400E; }
+.chip-good  { background:#F0FDF4; border:1px solid #86EFAC; color:#166534; }
+.chip-info  { background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; }
+.chip-na    { background:#F8FAFC; border:1px solid #CBD5E1; color:#64748B; }
+
+/* Divider */
+.section-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 0 12px;
+}
+.section-divider .line { flex: 1; height: 1px; background: var(--border); }
+.section-divider .label {
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  white-space: nowrap; background: var(--bg); padding: 0 8px;
+}
+
+/* NOTICE CARD */
+.notice-card {
+  background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 10px;
+  padding: 14px 18px; font-size: 13px; color: #78350F;
+  margin-bottom: 16px;
+}
+.notice-card strong { color: #92400E; }
+
+/* FOOTER */
+.footer {
+  text-align: center; padding: 24px 16px;
+  font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--border);
+  max-width: 1100px; margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+  .metrics-row { gap: 12px; }
+  .kol-bio { max-width: 260px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-logo">小红书</div>
+      <div>
+        <div class="brand-title">KOL 分析报告</div>
+        <div class="brand-sub">批次：2026-06-12 · 数据来源：最近 30 篇笔记</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip">📅 分析日期：<strong>2026-06-12</strong></div>
+      <div class="stat-chip">👥 本批 KOL：<strong>12 位</strong></div>
+      <div class="stat-chip">✅ 成功抓取：<strong>11 位</strong></div>
+      <div class="stat-chip">📊 ER = 点赞 ÷ 粉丝（API 不返回收藏/评论）</div>
+      <div class="stat-chip">⚠️ Yee Huay 粉丝数未能获取，ER 无法计算</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="notice-card">
+    ⚠️ <strong>HUEY CHUN</strong> 提供的是 Instagram 链接（<a href="https://www.instagram.com/iammeiby/" target="_blank">@iammeiby</a>），小红书工具无法分析，已跳过。如需分析请提供小红书账号链接。
+  </div>
+
+  <div class="ranking-header">
+    <div class="section-title" style="margin-bottom:0">全部 11 位 KOL 排名（按 ER 降序）</div>
+    <div class="legend">
+      <div class="legend-item"><div class="dot" style="background:#16A34A"></div>ER ≥ 3%</div>
+      <div class="legend-item"><div class="dot" style="background:#D97706"></div>ER 2–3%</div>
+      <div class="legend-item"><div class="dot" style="background:#DC2626"></div>ER &lt; 2%</div>
+    </div>
+  </div>
+
+  <div class="kol-grid" id="kolGrid"></div>
+</div>
+
+<div class="footer">
+  数据自动抓取自小红书 user_posted API · 最近 30 篇笔记 · 生成时间：2026-06-12<br>
+  ER 以「均点赞 ÷ 粉丝」计算，收藏与评论数据本批次 API 未返回，实际 ER 应更高
+</div>
+
+<script>
+const kols = [
+  {
+    rank: 1,
+    given: "Cang Yeong",
+    xhsName: "博卒",
+    url: "https://www.xiaohongshu.com/user/profile/61230adc000000000100ad8d",
+    followers: 4800, avgLikes: 179, maxLikes: 419, er: 3.73, stability: 0.38, postCount: 30,
+    bio: "美食，生活博主 唉句 erickbok 馬來西亞雪蘭莪",
+    tags: ["美食", "生活", "雪兰莪", "稳定输出"],
+    analysis: "ER 最高（3.73%）且粉丝量位居前列（4,800），稳定度 0.38 优秀——每帖表现高度可预期。美食与生活内容博主，受众以马来西亚本地生活圈为主，好物种草的接受度高。最高单帖 419 赞，整体表现均衡没有异常爆文，说明 ER 真实有效。<span class='chip chip-good'>✨ 综合最优</span> 高ER + 大账号 + 稳定，首选合作对象。"
+  },
+  {
+    rank: 2,
+    given: "Jen Nee",
+    xhsName: "倪倪的小日常🍀",
+    url: "https://www.xiaohongshu.com/user/profile/5ea3e3d80000000001002b23",
+    followers: 1400, avgLikes: 50, maxLikes: 216, er: 3.57, stability: 0.86, postCount: 30,
+    bio: "马来西亚90后小姐姐，喜欢分享日常碎片🌈 爬山｜跑步｜探店｜分享✨",
+    tags: ["90后", "日常", "运动", "探店"],
+    analysis: "ER 3.57% 在纳米博主中属优秀水平，稳定度 0.86 中等偏好。内容以日常碎片、运动（爬山/跑步）、探店为主，是生活方式类 KOL。粉丝虽少（1,400）但互动质量好，适合接触年轻女性生活用户。最高单帖 216 赞，无异常。<span class='chip chip-info'>📌 适合生活方式产品</span>"
+  },
+  {
+    rank: 3,
+    given: "ZHI XIAN",
+    xhsName: "Aurelia 金姐",
+    url: "https://www.xiaohongshu.com/user/profile/5ea3ca660000000001002aed",
+    followers: 4400, avgLikes: 155, maxLikes: 3581, er: 3.52, stability: 4.12, postCount: 30,
+    bio: "📍90后单身生活记录 🛋️喜欢舒服的空间和人 ☕️慢慢把日子过成自己喜欢的样子 射手座 Malaysia KL",
+    tags: ["90后", "单身生活", "KL", "居家", "探店博主"],
+    analysis: "ER 3.52% 排名第三，但稳定度 4.12 是本批最差——数据严重失真。深挖原因：最高单帖 <strong>3,581 赞</strong>（爆文），而均点赞仅 155，说明只有极少数帖子爆发，其余多数表现平庸。KL 90后单身博主，「喜欢舒服的空间」与居家类产品有内容契合点，但<strong>合作结果不可预测</strong>。<span class='chip chip-warn'>⚠️ 稳定度极差（4.12）</span><span class='chip chip-warn'>⚠️ 爆文拉高均值，实际表现参差</span>"
+  },
+  {
+    rank: 4,
+    given: "KAR YAN",
+    xhsName: "你的新马指南",
+    url: "https://www.xiaohongshu.com/user/profile/676a8f34000000001801df69",
+    followers: 1700, avgLikes: 59, maxLikes: 308, er: 3.47, stability: 1.02, postCount: 30,
+    bio: "分享有用的旅游资讯 便宜机票｜旅行攻略｜亲子好地方 📍马来西亚",
+    tags: ["旅游攻略", "亲子", "新马", "资讯型"],
+    analysis: "ER 3.47% 不错，但内容定位是旅游资讯（机票/攻略/亲子出行），与家居/日用产品关联度较低。稳定度 1.02 临界，表现有波动。「亲子好地方」标签暗示受众有孩子的家庭，对亲子/家庭类产品有一定渗透价值。最高帖 308 赞。<span class='chip chip-info'>📌 适合亲子/家庭场景产品</span><span class='chip chip-warn'>⚠️ 旅游内容与家居类产品关联弱</span>"
+  },
+  {
+    rank: 5,
+    given: "Yun peng",
+    xhsName: "美人鱼麻麻",
+    url: "https://www.xiaohongshu.com/user/profile/64a8cedb000000000a021c4e",
+    followers: 2100, avgLikes: 62, maxLikes: 99, er: 2.95, stability: 0.30, postCount: 30,
+    bio: "90后麻麻 记录生活点滴｜种草好物｜美食分享",
+    tags: ["90后妈妈", "好物种草", "家庭", "美食"],
+    analysis: "稳定度 <strong>0.30</strong>——全批最优，表现极度稳定可预期，品牌合作 ROI 最易估算。ER 2.95% 稳健。90后妈妈，主打「好物种草」，家庭用品天然契合，粉丝群以同龄妈妈为主，种草信任感强。最高仅 99 赞说明无爆文，但也代表没有数据泡沫，合作结果真实。<span class='chip chip-good'>✨ 稳定度最佳（0.30）</span><span class='chip chip-good'>✨ 好物种草定位，天然适合产品合作</span>"
+  },
+  {
+    rank: 6,
+    given: "Zhu Jun",
+    xhsName: "Junjun媽咪",
+    url: "https://www.xiaohongshu.com/user/profile/61dd08900000000010005c25",
+    followers: 1500, avgLikes: 32, maxLikes: 145, er: 2.13, stability: 0.87, postCount: 30,
+    bio: "🇲🇾 生活 | 宝妈 | 探店 | 好物 ❤️职场妈妈除了顾娃也要有ME TIME",
+    tags: ["宝妈", "职场妈妈", "好物", "生活探店"],
+    analysis: "ER 2.13%，稳定度 0.87 中等。职场妈妈身份有别于全职宝妈，「除了顾娃也要有 ME TIME」的定位传递出对生活品质的追求，对功能性家居/个护产品有说服力。粉丝量偏小（1,500）但真实互动，适合小规模合作试探。<span class='chip chip-info'>📌 职场妈妈受众，品质消费倾向</span>"
+  },
+  {
+    rank: 7,
+    given: "lynn",
+    xhsName: "鸭子趴趴走",
+    url: "https://www.xiaohongshu.com/user/profile/5fe9feb80000000001003ad7",
+    followers: 1600, avgLikes: 32, maxLikes: 111, er: 2.00, stability: 0.79, postCount: 30,
+    bio: "宗旨➡️ ✈️分享好玩好吃好康｜一起趴趴走 💁‍♀️00后小资女博主带你发现生活的乐趣 矮G KL",
+    tags: ["00后", "KL", "小资", "旅游生活", "探店"],
+    analysis: "ER 恰好 2.00%，稳定度 0.79 良好。KL 00后小资女博主，「好玩好吃好康」定位，受众与其年龄层相近的城市年轻女性。内容偏轻松生活，品牌植入风险低。最高帖 111 赞，无异常数据。适合年轻都市用户定位的产品。<span class='chip chip-info'>📌 KL 年轻女性受众，适合都市生活类产品</span>"
+  },
+  {
+    rank: 8,
+    given: "kar hoay",
+    xhsName: "黑豆猫",
+    url: "https://www.xiaohongshu.com/user/profile/5e0d557a00000000010087e6",
+    followers: 3700, avgLikes: 54, maxLikes: 184, er: 1.46, stability: 0.72, postCount: 30,
+    bio: "佛系更新 🤍🪷 分享日常｜旅行｜好物｜美食｜探店 Malaysia 槟城",
+    tags: ["佛系", "槟城", "旅行", "好物", "探店"],
+    analysis: "粉丝 3,700 是前段较大账号，但 ER 仅 1.46%，互动率偏低。「佛系更新」说明发帖频率不稳定，稳定度 0.72 尚可但需留意。槟城 KOL，覆盖北马市场有地域价值。内容涵盖好物与日常，品牌相关性一般。若需要槟城市场曝光可列为备选。<span class='chip chip-warn'>⚠️ ER 偏低（1.46%），粉丝互动质量有限</span>"
+  },
+  {
+    rank: 9,
+    given: "yan yan",
+    xhsName: "猪之家的女主👸",
+    url: "https://www.xiaohongshu.com/user/profile/5ce6b7cb00000000100259c0",
+    followers: 1800, avgLikes: 26, maxLikes: 54, er: 1.44, stability: 0.36, postCount: 30,
+    bio: "分享宝宝日常｜好物分享｜探店｜母婴博主｜ 柔佛",
+    tags: ["母婴博主", "宝宝日常", "好物", "柔佛"],
+    analysis: "ER 1.44% 偏低，但稳定度 <strong>0.36</strong> 非常优秀——帖子表现一致，无异常数据。母婴博主身份（宝宝日常 + 好物分享），柔佛地区，受众是同龄妈妈群体。最高帖仅 54 赞，说明账号处于成长期，影响力有限，但真实性高。预算受限时可作为低成本合作选项。<span class='chip chip-info'>📌 母婴受众，柔佛市场</span><span class='chip chip-warn'>⚠️ 绝对影响力小，最高帖仅 54 赞</span>"
+  },
+  {
+    rank: 10,
+    given: "Huei fang",
+    xhsName: "Neko又吃了🐱",
+    url: "https://www.xiaohongshu.com/user/profile/5cab2425000000001702578e",
+    followers: 6600, avgLikes: 83, maxLikes: 287, er: 1.26, stability: 0.77, postCount: 30,
+    bio: "热爱生活的槟城女孩👧 美食博主｜开箱博主 双子座 Malaysia 槟城",
+    tags: ["粉丝最多", "槟城", "美食博主", "开箱博主"],
+    analysis: "本批粉丝最多（6,600），但 ER 最低（1.26%）——典型的大账号互动率衰减。美食 + 开箱博主，槟城本地影响力，有产品开箱经验。稳定度 0.77 尚可，最高帖 287 赞。若目标是曝光量而非互动率，本账号可提供最大触达范围；若重视互动质量，性价比不如前段 KOL。<span class='chip chip-warn'>⚠️ ER 最低（1.26%），粉丝与互动不成比例</span><span class='chip chip-info'>📌 有开箱内容经验，适合产品展示</span>"
+  },
+  {
+    rank: null,
+    given: "Yee Huay",
+    xhsName: "Yee Huay",
+    url: "https://www.xiaohongshu.com/user/profile/61999b61000000001000a7f7",
+    followers: null, avgLikes: 77, maxLikes: 233, er: null, stability: 0.84, postCount: 30,
+    bio: "（粉丝数据未能获取，本次爬取时 session 超时）",
+    tags: ["数据不完整"],
+    analysis: "本批次爬取时遇到超时，粉丝数未能获取，ER 无法计算，暂无法排名。可获取的数据：均点赞 77、最高单帖 233 赞，稳定度 0.84 中等。后续可重新抓取补全数据后再评估。<span class='chip chip-na'>⚠️ 粉丝数据缺失，ER 待补充</span>"
+  }
+];
+
+function erClass(er) {
+  if (er === null) return 'er-na';
+  if (er >= 3) return 'er-high';
+  if (er >= 2) return 'er-mid';
+  return 'er-low';
+}
+function erBarColor(er) {
+  if (er === null) return '#CBD5E1';
+  if (er >= 3) return '#16A34A';
+  if (er >= 2) return '#D97706';
+  return '#DC2626';
+}
+function badgeClass(er) {
+  if (er === null) return 'badge-na';
+  if (er >= 3) return 'badge-top';
+  if (er >= 2) return 'badge-mid';
+  return 'badge-low';
+}
+function badgeLabel(er) {
+  if (er === null) return 'N/A';
+  if (er >= 3) return 'Top';
+  if (er >= 2) return '中';
+  return '低';
+}
+function stabClass(s) {
+  if (s <= 0.5) return 'stab-good';
+  if (s <= 1.0) return 'stab-ok';
+  return 'stab-bad';
+}
+function stabLabel(s) {
+  if (s <= 0.5) return '稳定 ✓';
+  if (s <= 1.0) return '中等';
+  return '波动 ⚠';
+}
+function fmtNum(n) {
+  if (n === null || n === 0) return 'N/A';
+  return n >= 10000 ? (n/10000).toFixed(1)+'万' : n.toLocaleString();
+}
+
+const grid = document.getElementById('kolGrid');
+let shownNaDivider = false;
+
+kols.forEach((k, idx) => {
+  if (k.rank === null && !shownNaDivider) {
+    shownNaDivider = true;
+    const div = document.createElement('div');
+    div.className = 'section-divider';
+    div.innerHTML = '<div class="line"></div><div class="label">以下 1 位数据不完整，待补充</div><div class="line"></div>';
+    grid.appendChild(div);
+  }
+
+  const erPct = k.er !== null ? Math.min(k.er / 6 * 100, 100) : 0;
+  const rankDisplay = k.rank !== null ? k.rank : '—';
+  const card = document.createElement('div');
+  card.className = 'kol-card' + (k.rank === null ? ' no-data' : '');
+  card.innerHTML = `
+    <div class="kol-main">
+      <div class="rank-col">
+        <div class="rank-num">${rankDisplay}</div>
+        <div class="rank-badge ${badgeClass(k.er)}">${badgeLabel(k.er)}</div>
+      </div>
+      <div class="info-col">
+        <div class="kol-header">
+          <div>
+            <div class="kol-name"><a href="${k.url}" target="_blank" rel="noopener">${k.xhsName}</a></div>
+            <div class="given-name-badge"><span class="rn-label">联系人 ·</span> ${k.given}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">
+              ${k.tags.map(t=>`<span style="background:#F1F5F9;color:#64748B;font-size:11px;padding:2px 8px;border-radius:10px">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="kol-bio">${k.bio}</div>
+        <div class="metrics-row">
+          <div class="metric">
+            <div class="metric-label">粉丝</div>
+            <div class="metric-value" style="color:#334155">${fmtNum(k.followers)}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">均点赞</div>
+            <div class="metric-value" style="color:#334155">${k.avgLikes}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">最高单帖</div>
+            <div class="metric-value" style="color:#334155">${k.maxLikes.toLocaleString()}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">互动率 ER</div>
+            <div class="metric-value ${erClass(k.er)}">${k.er !== null ? k.er+'%' : 'N/A'}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">稳定度</div>
+            <div class="metric-value ${stabClass(k.stability)}">${k.stability} <span style="font-size:11px;font-weight:400">${stabLabel(k.stability)}</span></div>
+          </div>
+        </div>
+        <div class="er-bar-wrap">
+          <span style="font-size:11px;color:#94A3B8;min-width:28px">ER</span>
+          <div class="er-bar-track">
+            <div class="er-bar-fill" style="width:${erPct}%;background:${erBarColor(k.er)}"></div>
+          </div>
+          <span style="font-size:11px;color:${erBarColor(k.er)};font-weight:600">${k.er !== null ? k.er+'%' : 'N/A'}</span>
+        </div>
+        <div class="analysis-text">${k.analysis}</div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
