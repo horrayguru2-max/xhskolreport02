@@ -1,4 +1,6 @@
 sessions/
-output/tiktok-insights.json
-output/tiktok-report.md
+output/
 node_modules/
+.env
+*.log
+.DS_Store
