@@ -78,6 +78,12 @@ async function scrapeHashtags(keywords, country, period) {
   return [...map.values()].sort((a, b) => b.views - a.views);
 }
 
+function normalizeLevel(v) {
+  if (!v) return 'Unknown';
+  if (v.toLowerCase() === 'medium') return 'Med';
+  return v.charAt(0).toUpperCase() + v.slice(1).toLowerCase();
+}
+
 async function scrapeKeyword(keyword, country, period) {
   const url = `${CC_BASE}/trends/keyword/pc/en?countryCode=${country}&period=${period}&keyword=${encodeURIComponent(keyword)}`;
   const { ctx, page } = await withSession(ADS_SESSION, '--setup-ads');
@@ -99,8 +105,8 @@ async function scrapeKeyword(keyword, country, period) {
         results.push({
           keyword: text.split('\n')[0].trim() || keyword,
           volume: parseCount(volMatch?.[1] || '0'),
-          volume_level: levelMatch?.[1] || 'Unknown',
-          competition: compMatch?.[1] || 'Unknown',
+          volume_level: normalizeLevel(levelMatch?.[1]),
+          competition: normalizeLevel(compMatch?.[1]),
           related: [],
         });
       } catch {
