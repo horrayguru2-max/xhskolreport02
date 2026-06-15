@@ -47,3 +47,39 @@ test('buildReport returns markdown string with all sections', () => {
   assert.ok(md.includes('890M'));
   assert.ok(md.includes('https://tiktok.com/x'));
 });
+
+test('formatNum handles zero', () => {
+  assert.equal(formatNum(0), '0');
+});
+
+test('buildReport handles empty arrays without crashing', () => {
+  const data = {
+    generated_at: '2026-06-15T10:00:00Z',
+    country: 'MY',
+    period_days: 7,
+    hashtags: [],
+    keywords: [],
+    trending_videos: [],
+    creator_search: [],
+  };
+  const md = buildReport(data);
+  assert.ok(md.includes('## 🔥 Top Hashtags'));
+  assert.ok(md.includes('## 🔍 Keyword Search Volume'));
+  assert.ok(md.includes('## 🎬 Trending Videos'));
+  assert.ok(md.includes('## 🔎 Creator Search Insights'));
+});
+
+test('buildReport handles invalid generated_at gracefully', () => {
+  const data = {
+    generated_at: 'not-a-date',
+    country: 'MY',
+    period_days: 7,
+    hashtags: [],
+    keywords: [],
+    trending_videos: [],
+    creator_search: [],
+  };
+  const md = buildReport(data);
+  assert.ok(md.includes('Unknown date'));
+  assert.ok(!md.includes('Invalid Date'));
+});

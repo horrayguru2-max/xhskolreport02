@@ -1,6 +1,4 @@
 'use strict';
-const fs = require('fs');
-const path = require('path');
 
 function formatNum(n) {
   if (n >= 1_000_000) return Math.round(n / 1_000_000) + 'M';
@@ -15,7 +13,8 @@ function trendArrow(trend) {
 }
 
 function buildReport(data) {
-  const date = new Date(data.generated_at).toISOString().slice(0, 10);
+  const rawDate = new Date(data.generated_at);
+  const date = isNaN(rawDate.getTime()) ? 'Unknown date' : rawDate.toISOString().slice(0, 10);
   const lines = [
     `# TikTok Insights Report — ${data.country}`,
     `Generated: ${date} | Period: ${data.period_days} days`,
@@ -36,8 +35,7 @@ function buildReport(data) {
     lines.push(`| ${k.keyword} | ${formatNum(k.volume)} | ${k.volume_level} | ${k.competition} |`);
   }
   lines.push('', '## 🎬 Trending Videos (Top 10)');
-  for (let i = 0; i < (data.trending_videos || []).length; i++) {
-    const v = data.trending_videos[i];
+  for (const [i, v] of (data.trending_videos || []).entries()) {
     lines.push(`${i + 1}. **"${v.title}"** — ${formatNum(v.views)} views | ${v.hashtags.join(' ')}`);
     lines.push(`   🔗 ${v.url}`);
   }
