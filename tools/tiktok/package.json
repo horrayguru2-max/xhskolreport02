@@ -1,0 +1,14 @@
+{
+  "name": "tiktok-insights",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node tiktok-insights.js",
+    "setup:ads": "node tiktok-insights.js --setup-ads",
+    "setup:creator": "node tiktok-insights.js --setup-creator",
+    "test": "node --test tests/report.test.js"
+  },
+  "dependencies": {
+    "playwright": "^1.44.0"
+  }
+}
