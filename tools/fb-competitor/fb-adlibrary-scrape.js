@@ -28,7 +28,7 @@ async function scrapeKeyword(keyword, opts = {}) {
 
   try {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
-    await sleep(2000);
+    await sleep(DELAY_MS);
 
     // Scroll to load more results
     for (let i = 0; i < scrollCycles; i++) {

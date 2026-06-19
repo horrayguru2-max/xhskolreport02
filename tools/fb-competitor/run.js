@@ -33,6 +33,11 @@ async function runClient(clientKey, config) {
     await sleep(DELAY_BETWEEN_KEYWORDS);
   }
 
+  if (allAds.length === 0) {
+    console.warn(`  [WARN] No ads found for any keyword — skipping report generation.`);
+    return;
+  }
+
   // Save raw data
   const rawPath = path.join(DATA_DIR, `${clientKey}-raw-${today()}.json`);
   fs.writeFileSync(rawPath, JSON.stringify(allAds, null, 2));
