@@ -1,0 +1,16 @@
+{
+  "name": "fb-competitor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node run.js",
+    "ban-leng": "node run.js ban-leng",
+    "kalt": "node run.js kalt",
+    "chillhub": "node run.js chillhub",
+    "all": "node run.js all",
+    "test": "node --test tests/aggregate.test.js tests/report.test.js"
+  },
+  "dependencies": {
+    "playwright": "^1.44.0"
+  }
+}

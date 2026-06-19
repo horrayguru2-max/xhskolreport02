@@ -1,0 +1,47 @@
+{
+  "ban-leng": {
+    "label": "Ban Leng Air Conditioning",
+    "category": "Aircon Selling",
+    "reportPath": "C:\\Users\\ginng\\OneDrive\\Ginn\\Ban Leng\\Reports\\competitor",
+    "brandColor": "#1a73e8",
+    "keywords": [
+      "aircond",
+      "air conditioner Malaysia",
+      "冷气",
+      "inverter aircond",
+      "Daikin Malaysia",
+      "Midea aircond",
+      "Panasonic aircond",
+      "aircon installation Malaysia"
+    ]
+  },
+  "kalt": {
+    "label": "Kalt Aircon Maintenance",
+    "category": "Aircon Maintenance Products",
+    "reportPath": "C:\\Users\\ginng\\OneDrive\\Ginn\\Kalt\\Reports\\competitor",
+    "brandColor": "#0ea5e9",
+    "keywords": [
+      "aircond service Malaysia",
+      "aircon chemical wash",
+      "aircond cleaning",
+      "aircon maintenance Malaysia",
+      "aircond repair Malaysia",
+      "aircon filter Malaysia"
+    ]
+  },
+  "chillhub": {
+    "label": "Chillhub System",
+    "category": "Accounting & Field Service SaaS",
+    "reportPath": "C:\\Users\\ginng\\OneDrive\\Ginn\\Chillhub\\Reports\\competitor",
+    "brandColor": "#7c3aed",
+    "keywords": [
+      "accounting software Malaysia",
+      "field service management Malaysia",
+      "ERP Malaysia",
+      "invoice software Malaysia",
+      "business management software Malaysia",
+      "SQL accounting",
+      "AutoCount Malaysia"
+    ]
+  }
+}
