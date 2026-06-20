@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Design & Google Ads Malaysia — From RM 590 | TheGuruboss</title>
+  <meta name="description" content="Affordable web design in Penang & Malaysia from RM 590. Google Ads management from RM 500/mo. Fast, SEO-optimized websites for SMEs. Chat us on WhatsApp.">
+  <meta property="og:title" content="Web Design & Google Ads Malaysia — From RM 590 | TheGuruboss">
+  <meta property="og:description" content="Affordable web design in Penang & Malaysia from RM 590. Google Ads management from RM 500/mo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theguruboss.com/">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Schema JSON-LD (filled in Task 7) -->
+  <script type="application/ld+json" id="schema-localbusiness"></script>
+  <script type="application/ld+json" id="schema-faq"></script>
+  <script type="application/ld+json" id="schema-website"></script>
+
+  <style>
+    /* === RESET & BASE === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* === CSS VARIABLES === */
+    :root {
+      --primary: #0f1f3d;
+      --accent: #2563eb;
+      --cta: #25D366;
+      --cta-hover: #1ea952;
+      --bg-a: #ffffff;
+      --bg-b: #f8f9fc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    /* === LAYOUT === */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-wa {
+      background: var(--cta);
+      color: #ffffff;
+    }
+    .btn-wa:hover { background: var(--cta-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: #ffffff; background: rgba(255,255,255,0.1); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-sm { padding: 10px 20px; font-size: 14px; }
+
+    /* === NAV === */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+    .nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 24px;
+    }
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Currency Toggle */
+    .currency-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--bg-b);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .currency-toggle button {
+      background: none;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .currency-toggle button.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Mobile nav toggle */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      width: 22px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    /* === RESPONSIVE BASE === */
+    @media (max-width: 768px) {
+      section { padding: 56px 0; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 16px 24px;
+        gap: 16px;
+        box-shadow: var(--shadow-md);
+      }
+    }
+    @media (max-width: 480px) {
+      .btn { padding: 12px 20px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="main-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Guru<span>Boss</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#google-ads">Google Ads</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="currency-toggle" role="group" aria-label="Currency selector">
+          <button class="active" id="btn-myr" onclick="setCurrency('myr')" aria-pressed="true">MYR</button>
+          <button id="btn-usd" onclick="setCurrency('usd')" aria-pressed="false">USD</button>
+        </div>
+        <a href="https://wa.me/601161579394" target="_blank" rel="noopener" class="btn btn-wa btn-sm" aria-label="Chat on WhatsApp">
+          💬 WhatsApp Us
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" onclick="toggleNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Nav scroll shadow
+  window.addEventListener('scroll', function() {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Mobile nav toggle
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+
+  // Currency toggle (stub — pricing sections will read window.activeCurrency)
+  window.activeCurrency = 'myr';
+  function setCurrency(currency) {
+    window.activeCurrency = currency;
+    document.getElementById('btn-myr').classList.toggle('active', currency === 'myr');
+    document.getElementById('btn-myr').setAttribute('aria-pressed', currency === 'myr');
+    document.getElementById('btn-usd').classList.toggle('active', currency === 'usd');
+    document.getElementById('btn-usd').setAttribute('aria-pressed', currency === 'usd');
+    // Dispatch event so pricing section (Task 4) can react
+    document.dispatchEvent(new CustomEvent('currencyChange', { detail: { currency } }));
+  }
+</script>
+
+</body>
+</html>
