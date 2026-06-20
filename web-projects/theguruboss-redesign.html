@@ -349,6 +349,70 @@
       .stats-row { gap: 32px; }
       .stat-number { font-size: 32px; }
     }
+
+    /* === SERVICES === */
+    .services { background: var(--bg-a); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-b);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .card-icon { font-size: 36px; margin-bottom: 16px; }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .card-text { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
+    .card .btn { align-self: flex-start; }
+
+    /* === FEATURES === */
+    .features { background: var(--bg-b); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-item {
+      background: var(--bg-a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: border-color 0.2s;
+    }
+    .feature-item:hover { border-color: var(--accent); }
+    .feature-icon { font-size: 28px; margin-bottom: 12px; }
+    .feature-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .feature-text { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -455,3 +519,77 @@
     </div>
   </div>
 </div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Services Built for Malaysian SMEs</h2>
+      <p class="section-sub">From your first website to running Google Ads that actually convert — we handle the digital side so you can focus on your business.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <div class="card-title">Web Design</div>
+        <p class="card-text">Custom, mobile-first websites designed to convert visitors into customers. Fast load speed, SEO-ready, and built to represent your brand professionally — from RM 590.</p>
+        <a href="https://wa.me/601161579394?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20web%20design%20packages" target="_blank" rel="noopener" class="btn btn-wa btn-sm">💬 Ask About Web Design</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛒</div>
+        <div class="card-title">E-commerce</div>
+        <p class="card-text">Online stores built for sales, not just looks. Product listings, secure checkout, and mobile-optimized shopping experience — so you can sell 24/7, from RM 5,000.</p>
+        <a href="https://wa.me/601161579394?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20e-commerce%20development" target="_blank" rel="noopener" class="btn btn-wa btn-sm">💬 Ask About E-commerce</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <div class="card-title">Google Ads</div>
+        <p class="card-text">Targeted Google Ads campaigns that bring real leads, not just clicks. Keyword research, ad copywriting, and ongoing optimization — from RM 500/month.</p>
+        <a href="https://wa.me/601161579394?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Google%20Ads%20management" target="_blank" rel="noopener" class="btn btn-wa btn-sm">💬 Ask About Google Ads</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label">Why Choose Us</p>
+      <h2 class="section-title">What Every Project Includes</h2>
+      <p class="section-sub">Built-in features that give your business a competitive edge — no add-on fees, no surprises.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <div class="feature-title">Mobile-Responsive Design</div>
+        <p class="feature-text">Looks great and works perfectly on every device — phone, tablet, or desktop.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">WhatsApp &amp; Live Chat</div>
+        <p class="feature-text">Integrated WhatsApp and live chat so your customers can reach you instantly.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Google &amp; Facebook Analytics</div>
+        <p class="feature-text">Full tracking setup so you know exactly where your traffic and leads come from.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-title">SEO-Optimized Content</div>
+        <p class="feature-text">On-page SEO baked in from day one — proper headings, meta tags, and site structure.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Secure &amp; Scalable</div>
+        <p class="feature-text">SSL certificate, reliable hosting, and infrastructure that grows with your business.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Fast Load Speed</div>
+        <p class="feature-text">Optimized for Core Web Vitals — fast mobile load speeds that Google rewards in rankings.</p>
+      </div>
+    </div>
+  </div>
+</section>
