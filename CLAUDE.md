@@ -70,6 +70,7 @@ Ginn's personal brand company offering website design and Google SEM marketing s
 - `fb-competitor-research` — Bi-weekly FB Ad Library competitor scraping for Ban Leng, Kalt, Chillhub; generates HTML reports with ad images/copy/links + content strategy recommendations
 - `xhs-research-agent` — XHS viral post research by keyword for Ban Leng, Kalt, Chillhub, Freelance Web; generates **separate** HTML reports per client saved to [Client]\Reports\xhs-research\
 - `seo-analyst-agent` — Quarterly Google SEO & SEM competitor analysis for Ban Leng, Kalt, Chillhub, TheGuruboss; uses claude-seo plugin for technical/GEO audits + WebSearch for competitor intelligence; generates standalone HTML reports per client saved to [Client]\Reports\
+- `social-media-hub-agent` — Integrated tabbed HTML dashboard per company combining FB competitor research + TikTok insights + XHS research + SEO analysis; Overview tab has 10 cross-platform ideas; FB/IG/TikTok/XHS/SEO Blog tabs each have analysis + 5 platform-specific recommendations; saved to [Client]\Reports\social-media-hub-YYYY-MM.html
 - `marketing-specialist` — Content strategy, campaign planning, content calendar
 
 ### Web
