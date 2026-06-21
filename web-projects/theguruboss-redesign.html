@@ -500,6 +500,88 @@
       .pricing-grid, .pricing-grid.cols-2 { grid-template-columns: 1fr; }
       .tabs-nav { flex-wrap: wrap; }
     }
+
+    /* === PORTFOLIO === */
+    .portfolio {
+      background: var(--primary);
+      padding: 80px 0;
+    }
+    .portfolio .section-label { color: #60a5fa; }
+    .portfolio .section-title { color: #ffffff; }
+    .portfolio .section-sub { color: #94a3b8; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .portfolio-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      aspect-ratio: 4/3;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.3); }
+    .portfolio-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .portfolio-card:hover img { transform: scale(1.04); }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,31,61,0.92) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .portfolio-cat { font-size: 12px; color: #93c5fd; margin-bottom: 12px; }
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      padding: 6px 14px;
+      border-radius: 6px;
+      width: fit-content;
+      transition: background 0.2s;
+    }
+    .portfolio-link:hover { background: #1d4ed8; }
+    /* Fallback when no image */
+    .portfolio-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      background: rgba(37,99,235,0.1);
+    }
+    /* Always-visible label for no-image cards */
+    .portfolio-card-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 16px;
+      background: linear-gradient(to top, rgba(15,31,61,0.95) 0%, transparent 100%);
+    }
+    .portfolio-card-label .portfolio-name { opacity: 1; }
+
+    @media (max-width: 900px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .portfolio-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -853,5 +935,145 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label">Our Work</p>
+      <h2 class="section-title">Projects We're Proud Of</h2>
+      <p class="section-sub" style="color:#94a3b8; margin-left:auto; margin-right:auto;">Websites and campaigns delivered for clients across Malaysia — from startups to established businesses.</p>
+    </div>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/chillhub-preview.jpg"
+             alt="Chillhub ERP System website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">💼</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">Chillhub</div>
+          <div class="portfolio-cat">ERP / SaaS System</div>
+          <a href="https://chillhub.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">Chillhub</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/forbes-preview.jpg"
+             alt="Forbes Electronics website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">⚡</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">Forbes Electronics</div>
+          <div class="portfolio-cat">Manufacturers</div>
+          <a href="https://forbes.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">Forbes Electronics</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/ct-firstrate-preview.jpg"
+             alt="C&amp;T Firstrate Loans website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">💰</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">C&amp;T Firstrate</div>
+          <div class="portfolio-cat">Financial / Loans</div>
+          <a href="https://ctfirstrate.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">C&amp;T Firstrate</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/kalt-preview.jpg"
+             alt="Kalt product website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">❄️</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">Kalt</div>
+          <div class="portfolio-cat">Product / E-commerce</div>
+          <a href="https://kalt.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">Kalt</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/ban-leng-preview.jpg"
+             alt="Ban Leng Air Cond website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">❄️</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">Ban Leng Air Cond</div>
+          <div class="portfolio-cat">Services / E-commerce</div>
+          <a href="https://banleng.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">Ban Leng Air Cond</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/ctit-preview.jpg"
+             alt="CTIT Hub IT Service website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">💻</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">CTIT Hub</div>
+          <div class="portfolio-cat">IT Services</div>
+          <a href="https://ctithub.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">CTIT Hub</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/leaking-guy-preview.jpg"
+             alt="Leaking Guy Plumbing website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">🔧</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">Leaking Guy</div>
+          <div class="portfolio-cat">Plumbing Services</div>
+          <a href="https://leakingguy.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">Leaking Guy</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/aurum-preview.jpg"
+             alt="Aurum Suite Property website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">🏢</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">Aurum Suite</div>
+          <div class="portfolio-cat">Property</div>
+          <a href="https://aurumsuite.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">Aurum Suite</div></div>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="https://theguruboss.com/wp-content/uploads/dmace-preview.jpg"
+             alt="DMACE Capital Finance website"
+             width="400" height="300" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="portfolio-placeholder" style="display:none;">📊</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-name">DMACE Capital</div>
+          <div class="portfolio-cat">Finance</div>
+          <a href="https://dmace.com.my" target="_blank" rel="noopener" class="portfolio-link">View Site ↗</a>
+        </div>
+        <div class="portfolio-card-label"><div class="portfolio-name">DMACE Capital</div></div>
+      </div>
+
+    </div>
   </div>
 </section>
