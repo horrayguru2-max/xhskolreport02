@@ -16,9 +16,89 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Schema JSON-LD (filled in Task 7) -->
-  <script type="application/ld+json" id="schema-localbusiness"></script>
-  <script type="application/ld+json" id="schema-faq"></script>
-  <script type="application/ld+json" id="schema-website"></script>
+  <script type="application/ld+json" id="schema-localbusiness">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["LocalBusiness", "ProfessionalService"],
+      "@id": "https://theguruboss.com/#business",
+      "name": "TheGuruboss",
+      "url": "https://theguruboss.com",
+      "telephone": "+601161579394",
+      "description": "Affordable web design and Google Ads management for Malaysian SMEs. Based in Penang, Malaysia. Web design from RM 590, Google Ads management from RM 500/month.",
+      "priceRange": "RM590 – RM5000",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Penang",
+        "addressRegion": "Pulau Pinang",
+        "addressCountry": "MY"
+      },
+      "areaServed": ["Penang", "Kedah", "Perak", "Kuala Lumpur", "Malaysia"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Web Design & Digital Marketing Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Design", "description": "Custom mobile-first websites from RM 590" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce Development", "description": "Online stores from RM 5,000" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Google Ads Management", "description": "Google Ads campaign management from RM 500/month" } }
+        ]
+      },
+      "sameAs": [
+        "https://www.facebook.com/theguruboss",
+        "https://www.instagram.com/theguruboss"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://theguruboss.com/#website",
+      "url": "https://theguruboss.com",
+      "name": "TheGuruboss",
+      "description": "Web Design & Google Ads Malaysia — From RM 590",
+      "publisher": { "@id": "https://theguruboss.com/#business" }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json" id="schema-faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a website cost in Malaysia?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Web design packages start from RM 590 for a landing page, RM 1,000 for a landing page with 5 sections, and RM 2,500 for a 5-page corporate website. E-commerce stores start from RM 5,000. All prices are one-time fees." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to build a website?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A landing page takes 3–7 working days. A corporate website takes 2–3 weeks. E-commerce stores take 3–5 weeks depending on number of products." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you serve clients outside Malaysia?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — we work with clients worldwide. International clients can view USD pricing using the currency toggle on our website. Payment via international bank transfer or PayPal." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in Google Ads management?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Our RM 500/month management fee covers keyword research, ad copywriting, campaign setup, ongoing optimization, A/B testing, conversion tracking, and monthly reports. Ad spend budget is separate." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are your websites SEO-optimized?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every website includes on-page SEO: proper heading structure, meta title and description, image alt tags, mobile-responsive design, fast load speed, and Google Analytics integration." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which areas do you serve?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We are based in Penang, Malaysia and serve clients across Penang, Kedah, Perak, Kuala Lumpur, Selangor, and nationwide Malaysia. We also work with international clients remotely." }
+    }
+  ]
+}
+  </script>
+  <!-- WebSite schema included in schema-localbusiness @graph -->
 
   <style>
     /* === RESET & BASE === */
@@ -663,6 +743,56 @@
       .split-layout { grid-template-columns: 1fr; }
       .split-card { position: static; }
     }
+
+    /* === FOOTER === */
+    .footer {
+      background: var(--primary);
+      padding: 56px 0 32px;
+      color: #94a3b8;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .footer-brand-name { font-size: 22px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+    .footer-brand-name span { color: #60a5fa; }
+    .footer-tagline { font-size: 14px; line-height: 1.6; color: #94a3b8; max-width: 280px; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .footer-social a:hover { background: var(--accent); }
+    .footer-col-title { font-size: 13px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 14px; color: #94a3b8; transition: color 0.2s; }
+    .footer-links a:hover { color: #ffffff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .footer-bottom a { color: #94a3b8; }
+    .footer-bottom a:hover { color: #fff; }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -1298,3 +1428,47 @@
     <a href="https://wa.me/601161579394" target="_blank" rel="noopener" class="btn" style="background:#ffffff;color:#2563eb;font-size:17px;padding:16px 36px;">💬 Start on WhatsApp</a>
   </div>
 </section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Guru<span>Boss</span></div>
+        <p class="footer-tagline">Affordable web design and Google Ads management for Malaysian SMEs. Based in Penang, serving clients across Malaysia and internationally.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/theguruboss" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
+          <a href="https://www.instagram.com/theguruboss" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+          <a href="https://www.linkedin.com/company/theguruboss" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
+          <a href="https://www.xiaohongshu.com/user/theguruboss" target="_blank" rel="noopener" aria-label="XiaoHongShu">📕</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Web Design</a></li>
+          <li><a href="#services">E-commerce</a></li>
+          <li><a href="#google-ads">Google Ads</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://wa.me/601161579394" target="_blank" rel="noopener">Contact Us</a></li>
+          <li><a href="tel:+601161579394">+60 11-6157 9394</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TheGuruboss. All rights reserved.</span>
+      <span>Made with ❤️ in Penang, Malaysia &nbsp;·&nbsp; <a href="https://theguruboss.com">theguruboss.com</a></span>
+    </div>
+  </div>
+</footer>
+<!-- NOTE: Add /llms.txt to domain root with business description, services, pricing, and portfolio clients for GEO/AI search visibility -->
+
+</body>
+</html>
