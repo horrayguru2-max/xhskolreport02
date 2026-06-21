@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Web Design & Google Ads Malaysia — From RM 590 | TheGuruboss</title>
-  <meta name="description" content="Affordable web design in Penang & Malaysia from RM 590. Google Ads management from RM 500/mo. Fast, SEO-optimized websites for SMEs. Chat us on WhatsApp.">
+  <meta name="description" content="Affordable web design in Malaysia from RM 590. Google Ads management from RM 500/mo. Fast, SEO-optimized websites for SMEs. Online consultation available worldwide.">
   <meta property="og:title" content="Web Design & Google Ads Malaysia — From RM 590 | TheGuruboss">
   <meta property="og:description" content="Affordable web design in Penang & Malaysia from RM 590. Google Ads management from RM 500/mo.">
   <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
       "name": "TheGuruboss",
       "url": "https://theguruboss.com",
       "telephone": "+601161579394",
-      "description": "Affordable web design and Google Ads management for Malaysian SMEs. Based in Penang, Malaysia. Web design from RM 590, Google Ads management from RM 500/month.",
+      "description": "Affordable web design and Google Ads management for businesses across Malaysia and worldwide. Web design from RM 590, Google Ads management from RM 500/month. 100% online consultation.",
       "priceRange": "RM590 – RM5000",
       "address": {
         "@type": "PostalAddress",
@@ -94,7 +94,7 @@
     {
       "@type": "Question",
       "name": "Which areas do you serve?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We are based in Penang, Malaysia and serve clients across Penang, Kedah, Perak, Kuala Lumpur, Selangor, and nationwide Malaysia. We also work with international clients remotely." }
+      "acceptedAnswer": { "@type": "Answer", "text": "We serve clients across Malaysia — Kuala Lumpur, Selangor, Penang, Kedah, Perak, and more. We also work with international clients remotely. All consultations are done 100% online." }
     },
     {
       "@type": "Question",
@@ -219,12 +219,11 @@
       gap: 24px;
     }
     .nav-logo {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--primary);
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
     }
-    .nav-logo span { color: var(--accent); }
+    .nav-logo img { height: 40px; width: auto; display: block; }
     .nav-links {
       display: flex;
       align-items: center;
@@ -660,7 +659,7 @@
       font-size: 48px;
       background: rgba(37,99,235,0.1);
     }
-    /* Always-visible label for no-image cards */
+    /* Always-visible label (mobile fallback, hidden on desktop hover) */
     .portfolio-card-label {
       position: absolute;
       bottom: 0;
@@ -668,8 +667,10 @@
       right: 0;
       padding: 14px 16px;
       background: linear-gradient(to top, rgba(15,31,61,0.95) 0%, transparent 100%);
+      transition: opacity 0.25s;
     }
     .portfolio-card-label .portfolio-name { opacity: 1; }
+    .portfolio-card:hover .portfolio-card-label { opacity: 0; }
 
     @media (max-width: 900px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) { .portfolio-grid { grid-template-columns: 1fr; } }
@@ -767,8 +768,8 @@
       gap: 48px;
       margin-bottom: 40px;
     }
-    .footer-brand-name { font-size: 22px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
-    .footer-brand-name span { color: #60a5fa; }
+    .footer-brand-name { margin-bottom: 12px; }
+    .footer-brand-name img { height: 36px; width: auto; filter: brightness(0) invert(1); }
     .footer-tagline { font-size: 14px; line-height: 1.6; color: #94a3b8; max-width: 280px; margin-bottom: 20px; }
     .footer-social { display: flex; gap: 12px; }
     .footer-social a {
@@ -845,7 +846,7 @@
 <nav class="nav" id="main-nav">
   <div class="container">
     <div class="nav-inner">
-      <a href="#" class="nav-logo">Guru<span>Boss</span></a>
+      <a href="#" class="nav-logo"><img src="https://theguruboss.com/wp-content/uploads/2025/03/20250303-TheGuruBossLogo_Logo-Size.png" alt="TheGuruboss" height="40"></a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#services">Services</a></li>
         <li><a href="#pricing">Pricing</a></li>
@@ -938,9 +939,9 @@
   <div class="container">
     <div class="hero-inner">
       <div class="hero-content">
-        <span class="hero-eyebrow">🇲🇾 Penang, Malaysia</span>
-        <h1>Web Design &amp; Google Ads Malaysia —<br><em>From RM 590</em></h1>
-        <p class="hero-sub">Helping Malaysian SMEs get found online. Fast, SEO-optimized websites and results-driven Google Ads campaigns — no contracts, no fluff.</p>
+        <span class="hero-eyebrow">🌏 Malaysia & Worldwide</span>
+        <h1>Web Design &amp; Google Ads Malaysia —<br><em>From <span class="price-sym currency-prefix">RM</span> <span class="price" data-myr="590" data-usd="130">590</span></em></h1>
+        <p class="hero-sub">Helping businesses get found online — wherever you are. Fast, SEO-optimized websites and results-driven Google Ads campaigns. 100% online, no contracts, no fluff.</p>
         <div class="hero-ctas">
           <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20web%20design" target="_blank" rel="noopener" class="btn btn-wa">
             💬 Chat About Web Design
@@ -1220,7 +1221,7 @@
     <div class="portfolio-grid">
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/chillhub-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2025/09/Chillhub-1024x1024.png"
              alt="Chillhub ERP System website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1234,7 +1235,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/forbes-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2025/09/Forbes-Electronic-1024x1024.png"
              alt="Forbes Electronics website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1248,7 +1249,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/ct-firstrate-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2025/09/CT-Firstrade-1024x1024.png"
              alt="C&amp;T Firstrate Loans website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1262,7 +1263,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/kalt-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2026/04/kalt.webp"
              alt="Kalt product website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1276,7 +1277,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/ban-leng-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2025/09/Ban-Leng-1024x1024.png"
              alt="Ban Leng Air Cond website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1290,7 +1291,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/ctit-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2025/09/CTITHUB-1024x1024.png"
              alt="CTIT Hub IT Service website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1304,7 +1305,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/leaking-guy-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2025/09/Leaking-Guy-1024x1024.png"
              alt="Leaking Guy Plumbing website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1318,7 +1319,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/aurum-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2026/04/aurum-suite.webp"
              alt="Aurum Suite Property website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1332,7 +1333,7 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="https://theguruboss.com/wp-content/uploads/dmace-preview.jpg"
+        <img src="https://theguruboss.com/wp-content/uploads/2026/04/capital.webp"
              alt="DMACE Capital Finance website"
              width="400" height="300" loading="lazy"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1449,7 +1450,7 @@
           Which areas do you serve?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">We're based in <strong>Penang, Malaysia</strong> and serve clients across Penang, Kedah, Perak, Kuala Lumpur, Selangor, and nationwide Malaysia. We also work with international clients remotely. All project communication is handled online — location is not a barrier.</div>
+        <div class="faq-answer">We serve clients <strong>across Malaysia</strong> — Kuala Lumpur, Selangor, Penang, Kedah, Perak, and more. We also work with international clients worldwide. All consultations and project communication are done 100% online — your location is never a barrier.</div>
       </div>
 
       <div class="faq-item">
@@ -1478,8 +1479,8 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand-name">Guru<span>Boss</span></div>
-        <p class="footer-tagline">Affordable web design and Google Ads management for Malaysian SMEs. Based in Penang, serving clients across Malaysia and internationally.</p>
+        <div class="footer-brand-name"><img src="https://theguruboss.com/wp-content/uploads/2025/03/20250303-TheGuruBossLogo_Logo-Size.png" alt="TheGuruboss" height="36"></div>
+        <p class="footer-tagline">Affordable web design and Google Ads management for businesses across Malaysia and worldwide. 100% online — we work with you wherever you are.</p>
         <div class="footer-social">
           <a href="https://www.facebook.com/theguruboss" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
           <a href="https://www.instagram.com/theguruboss" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
@@ -1508,7 +1509,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 TheGuruboss. All rights reserved.</span>
-      <span>Made with ❤️ in Penang, Malaysia &nbsp;·&nbsp; <a href="https://theguruboss.com">theguruboss.com</a></span>
+      <span>Made with ❤️ in Malaysia &nbsp;·&nbsp; <a href="https://theguruboss.com">theguruboss.com</a></span>
     </div>
   </div>
 </footer>
