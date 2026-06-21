@@ -413,6 +413,93 @@
       .cards-grid { grid-template-columns: 1fr; }
       .features-grid { grid-template-columns: 1fr; }
     }
+
+    /* === PRICING === */
+    .pricing { background: var(--bg-a); }
+    .tabs-nav {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-b);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      width: fit-content;
+      margin: 0 auto 40px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .pricing-grid.cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 720px; margin: 0 auto; }
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      background: #ffffff;
+      position: relative;
+      transition: all 0.25s;
+    }
+    .price-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+    .price-card.popular {
+      border-color: var(--accent);
+      border-width: 2px;
+    }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .price-plan { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .price-title { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+    .price-amount {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-amount .currency-prefix { font-size: 20px; font-weight: 600; vertical-align: top; margin-top: 8px; display: inline-block; }
+    .price-period { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .price-features { list-style: none; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .price-features li { font-size: 14px; color: var(--text); display: flex; gap: 8px; align-items: flex-start; }
+    .price-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .price-note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .pricing-grid, .pricing-grid.cols-2 { grid-template-columns: 1fr; }
+      .tabs-nav { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
@@ -456,16 +543,40 @@
     document.getElementById('nav-links').classList.toggle('open');
   }
 
-  // Currency toggle (stub — pricing sections will read window.activeCurrency)
-  window.activeCurrency = 'myr';
-  function setCurrency(currency) {
-    window.activeCurrency = currency;
-    document.getElementById('btn-myr').classList.toggle('active', currency === 'myr');
-    document.getElementById('btn-myr').setAttribute('aria-pressed', currency === 'myr');
-    document.getElementById('btn-usd').classList.toggle('active', currency === 'usd');
-    document.getElementById('btn-usd').setAttribute('aria-pressed', currency === 'usd');
-    // Dispatch event so pricing section (Task 4) can react
-    document.dispatchEvent(new CustomEvent('currencyChange', { detail: { currency } }));
+  /* === TABS === */
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+  }
+
+  /* === CURRENCY TOGGLE === */
+  var activeCurrency = 'myr';
+  function setCurrency(cur) {
+    activeCurrency = cur;
+    var isMyr = cur === 'myr';
+    document.getElementById('btn-myr').classList.toggle('active', isMyr);
+    document.getElementById('btn-usd').classList.toggle('active', !isMyr);
+    document.getElementById('btn-myr').setAttribute('aria-pressed', String(isMyr));
+    document.getElementById('btn-usd').setAttribute('aria-pressed', String(!isMyr));
+
+    // Update all price elements
+    document.querySelectorAll('.price[data-myr]').forEach(function(el) {
+      var val = isMyr ? el.dataset.myr : el.dataset.usd;
+      el.textContent = Number(val).toLocaleString();
+    });
+    // Update currency symbol
+    document.querySelectorAll('.price-sym').forEach(function(el) {
+      el.textContent = isMyr ? 'RM' : '$';
+    });
+    // Show/hide USD disclaimer
+    var note = document.getElementById('currency-note');
+    if (note) note.style.display = isMyr ? 'none' : 'block';
   }
 </script>
 
@@ -591,5 +702,156 @@
         <p class="feature-text">Optimized for Core Web Vitals — fast mobile load speeds that Google rewards in rankings.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Transparent Pricing</h2>
+      <p class="section-sub">No hidden fees. No surprises. What you see is what you pay.</p>
+    </div>
+
+    <div class="tabs-nav" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('tab-webdesign', this)">Web Design</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-ecommerce', this)">E-commerce</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab-googleads', this)">Google Ads</button>
+    </div>
+
+    <!-- Tab: Web Design -->
+    <div class="tab-panel active" id="tab-webdesign" role="tabpanel">
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-plan">Starter</div>
+          <div class="price-title">Landing Page</div>
+          <div class="price-amount"><span class="price-sym">RM</span> <span class="price" data-myr="590" data-usd="130">590</span></div>
+          <div class="price-period">one-time</div>
+          <ul class="price-features">
+            <li>1-page landing page</li>
+            <li>Mobile-responsive design</li>
+            <li>WhatsApp button integration</li>
+            <li>Basic SEO setup</li>
+            <li>Contact form</li>
+            <li>SSL certificate</li>
+          </ul>
+          <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20web%20design%20package%20(RM%20590)" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;">💬 WhatsApp to Order</a>
+        </div>
+        <div class="price-card popular">
+          <div class="popular-badge">⭐ Most Popular</div>
+          <div class="price-plan">Basic</div>
+          <div class="price-title">Landing Page Plus</div>
+          <div class="price-amount"><span class="price-sym">RM</span> <span class="price" data-myr="1000" data-usd="220">1,000</span></div>
+          <div class="price-period">one-time</div>
+          <ul class="price-features">
+            <li>1-page with 5 sections</li>
+            <li>Mobile-responsive design</li>
+            <li>WhatsApp + live chat integration</li>
+            <li>Google Analytics setup</li>
+            <li>SEO-optimized content</li>
+            <li>SSL certificate</li>
+            <li>1 round of revisions</li>
+          </ul>
+          <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Basic%20web%20design%20package%20(RM%201%2C000)" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;">💬 WhatsApp to Order</a>
+        </div>
+        <div class="price-card">
+          <div class="price-plan">Standard</div>
+          <div class="price-title">Corporate Website</div>
+          <div class="price-amount"><span class="price-sym">RM</span> <span class="price" data-myr="2500" data-usd="550">2,500</span></div>
+          <div class="price-period">one-time</div>
+          <ul class="price-features">
+            <li>5-page corporate website</li>
+            <li>Custom design &amp; branding</li>
+            <li>Mobile-responsive design</li>
+            <li>WhatsApp + live chat integration</li>
+            <li>Google &amp; Facebook Analytics</li>
+            <li>Full SEO optimization</li>
+            <li>SSL certificate</li>
+            <li>2 rounds of revisions</li>
+          </ul>
+          <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Standard%20web%20design%20package%20(RM%202%2C500)" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;">💬 WhatsApp to Order</a>
+        </div>
+      </div>
+      <p class="price-note" id="currency-note" style="margin-top:20px;text-align:center;display:none;">*USD prices are approximate based on 1 MYR = 0.22 USD</p>
+    </div>
+
+    <!-- Tab: E-commerce -->
+    <div class="tab-panel" id="tab-ecommerce" role="tabpanel">
+      <div class="pricing-grid cols-2">
+        <div class="price-card popular">
+          <div class="popular-badge">⭐ Most Popular</div>
+          <div class="price-plan">Basic E-commerce</div>
+          <div class="price-title">Online Store</div>
+          <div class="price-amount"><span class="price-sym">RM</span> <span class="price" data-myr="5000" data-usd="1100">5,000</span></div>
+          <div class="price-period">one-time</div>
+          <ul class="price-features">
+            <li>Up to 10 pages</li>
+            <li>5 product uploads</li>
+            <li>Shopping cart &amp; checkout</li>
+            <li>Mobile-responsive design</li>
+            <li>Secure payment gateway</li>
+            <li>Google Analytics setup</li>
+            <li>SEO-optimized product pages</li>
+            <li>SSL certificate</li>
+          </ul>
+          <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20E-commerce%20package%20(RM%205%2C000)" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;">💬 WhatsApp to Order</a>
+        </div>
+        <div class="price-card">
+          <div class="price-plan">Custom E-commerce</div>
+          <div class="price-title">Need More?</div>
+          <div class="price-amount" style="font-size:28px;padding-top:8px;">Let's Talk</div>
+          <div class="price-period">custom quote</div>
+          <ul class="price-features">
+            <li>Unlimited products</li>
+            <li>Custom features &amp; integrations</li>
+            <li>Multi-language support</li>
+            <li>Advanced inventory management</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20looking%20for%20a%20custom%20e-commerce%20solution" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Get Custom Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Google Ads -->
+    <div class="tab-panel" id="tab-googleads" role="tabpanel">
+      <div class="pricing-grid cols-2">
+        <div class="price-card popular">
+          <div class="popular-badge">⭐ Most Popular</div>
+          <div class="price-plan">Starter Google Ads</div>
+          <div class="price-title">Search Campaign</div>
+          <div class="price-amount"><span class="price-sym">RM</span> <span class="price" data-myr="500" data-usd="110">500</span></div>
+          <div class="price-period">/month management fee</div>
+          <ul class="price-features">
+            <li>1 Google Search Campaign</li>
+            <li>Keyword research &amp; strategy</li>
+            <li>Ad copywriting &amp; design</li>
+            <li>A/B ad testing</li>
+            <li>Campaign optimization</li>
+            <li>Conversion tracking setup</li>
+            <li>Monthly performance report</li>
+            <li>WhatsApp support</li>
+          </ul>
+          <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Google%20Ads%20Starter%20package%20(RM%20500%2Fmo)" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;">💬 WhatsApp to Start</a>
+          <p class="price-note">*Ad spend budget billed separately by Google</p>
+        </div>
+        <div class="price-card">
+          <div class="price-plan">Custom Google Ads</div>
+          <div class="price-title">Multiple Campaigns</div>
+          <div class="price-amount" style="font-size:28px;padding-top:8px;">Let's Talk</div>
+          <div class="price-period">custom quote</div>
+          <ul class="price-features">
+            <li>Multiple campaigns (Search, Display, Shopping)</li>
+            <li>Advanced audience targeting</li>
+            <li>Remarketing campaigns</li>
+            <li>Landing page optimization</li>
+            <li>Weekly reporting</li>
+          </ul>
+          <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20a%20custom%20Google%20Ads%20plan" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;">💬 Get Custom Quote</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
