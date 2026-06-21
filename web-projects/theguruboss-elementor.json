@@ -1,0 +1,1120 @@
+{
+  "version": "0.4",
+  "title": "TheGuruboss - Home Page",
+  "type": "page",
+  "content": [
+
+    {
+      "id": "s01hero",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#0f1f3d",
+        "padding": { "unit": "px", "top": "100", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c01hero",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w01eye",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "🌏 Malaysia &amp; Worldwide",
+                "header_size": "p",
+                "align": "center",
+                "title_color": "#93c5fd",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "600",
+                "typography_letter_spacing": { "unit": "px", "size": 1.5 },
+                "typography_text_transform": "uppercase"
+              },
+              "elements": []
+            },
+            {
+              "id": "w01h1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Web Design &amp; Google Ads Malaysia — <em>From RM 590</em>",
+                "header_size": "h1",
+                "align": "center",
+                "title_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 48 },
+                "typography_font_weight": "700",
+                "typography_line_height": { "unit": "em", "size": 1.2 },
+                "_margin": { "unit": "px", "top": "12", "right": "0", "bottom": "20", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w01sub",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"color:rgba(255,255,255,0.8);font-size:18px;line-height:1.7;max-width:620px;margin:0 auto 36px;\">Helping businesses get found online — wherever you are. Fast, SEO-optimized websites and results-driven Google Ads campaigns. 100% online, no contracts, no fluff.</p>",
+                "align": "center"
+              },
+              "elements": []
+            },
+            {
+              "id": "w01btn1",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "💬 Chat About Web Design",
+                "link": { "url": "https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20web%20design", "is_external": "on" },
+                "align": "center",
+                "background_color": "#25D366",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 15 },
+                "typography_font_weight": "600",
+                "padding": { "unit": "px", "top": "14", "right": "28", "bottom": "14", "left": "28", "isLinked": false },
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "12", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w01btn2",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "💬 Ask About Google Ads",
+                "link": { "url": "https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20Google%20Ads%20management", "is_external": "on" },
+                "align": "center",
+                "background_color": "transparent",
+                "border_color": "rgba(255,255,255,0.5)",
+                "border_width": { "unit": "px", "top": "2", "right": "2", "bottom": "2", "left": "2", "isLinked": true },
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "button_text_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 15 },
+                "typography_font_weight": "600",
+                "padding": { "unit": "px", "top": "14", "right": "28", "bottom": "14", "left": "28", "isLinked": false }
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s02stats",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#f8f9fc",
+        "padding": { "unit": "px", "top": "56", "right": "0", "bottom": "24", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c02stat1",
+          "elType": "column",
+          "settings": { "_column_size": 33 },
+          "elements": [
+            {
+              "id": "w02cnt1",
+              "elType": "widget",
+              "widgetType": "counter",
+              "settings": {
+                "starting_number": 0,
+                "ending_number": 10,
+                "suffix": "+",
+                "duration": 2000,
+                "title": "Projects Completed",
+                "align": "center",
+                "number_size": { "unit": "px", "size": 48 },
+                "number_color": "#0f1f3d"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "c02stat2",
+          "elType": "column",
+          "settings": { "_column_size": 33 },
+          "elements": [
+            {
+              "id": "w02cnt2",
+              "elType": "widget",
+              "widgetType": "counter",
+              "settings": {
+                "starting_number": 0,
+                "ending_number": 10,
+                "suffix": "+",
+                "duration": 2000,
+                "title": "Happy Clients",
+                "align": "center",
+                "number_size": { "unit": "px", "size": 48 },
+                "number_color": "#0f1f3d"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "c02stat3",
+          "elType": "column",
+          "settings": { "_column_size": 33 },
+          "elements": [
+            {
+              "id": "w02cnt3",
+              "elType": "widget",
+              "widgetType": "counter",
+              "settings": {
+                "starting_number": 0,
+                "ending_number": 3,
+                "duration": 2000,
+                "title": "Years Experience",
+                "align": "center",
+                "number_size": { "unit": "px", "size": 48 },
+                "number_color": "#0f1f3d"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s02logos",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#f8f9fc",
+        "padding": { "unit": "px", "top": "0", "right": "0", "bottom": "56", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c02logo",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w02logo",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"text-align:center;font-size:12px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;\">Trusted by businesses across Malaysia</p><p style=\"text-align:center;font-size:15px;font-weight:700;color:#64748b;letter-spacing:0.05em;\">Chillhub &nbsp;·&nbsp; Kalt &nbsp;·&nbsp; Ban Leng Air Cond &nbsp;·&nbsp; Forbes Electronics</p>",
+                "align": "center"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s03serv",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c03all",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w03lbl",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "What We Do",
+                "header_size": "p",
+                "align": "center",
+                "title_color": "#2563eb",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "typography_letter_spacing": { "unit": "px", "size": 1.5 },
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "10", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w03h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Services Built for Malaysian SMEs",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#0f1f3d",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 38 },
+                "typography_font_weight": "700",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "14", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w03sub",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"text-align:center;color:#64748b;font-size:17px;max-width:600px;margin:0 auto 48px;\">From your first website to running Google Ads that actually convert — we handle the digital side so you can focus on your business.</p>",
+                "align": "center"
+              },
+              "elements": []
+            },
+            {
+              "id": "s03inner",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "gap": "extended",
+                "layout": "stretch_width"
+              },
+              "elements": [
+                {
+                  "id": "c03s1",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w03svc1",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-globe", "library": "fa-solid" },
+                        "title_text": "🌐  Web Design",
+                        "description_text": "Custom, mobile-first websites designed to convert visitors into customers. Fast load speed, SEO-ready, and built to represent your brand professionally — from RM 590.",
+                        "link": { "url": "https://wa.me/601161579394?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20web%20design%20packages", "is_external": "on" },
+                        "title_size": "h3",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c03s2",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w03svc2",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-shopping-cart", "library": "fa-solid" },
+                        "title_text": "🛒  E-commerce",
+                        "description_text": "Online stores built for sales, not just looks. Product listings, secure checkout, and mobile-optimized shopping experience — so you can sell 24/7, from RM 5,000.",
+                        "link": { "url": "https://wa.me/601161579394?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20e-commerce%20development", "is_external": "on" },
+                        "title_size": "h3",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c03s3",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w03svc3",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-chart-line", "library": "fa-solid" },
+                        "title_text": "📈  Google Ads",
+                        "description_text": "Targeted Google Ads campaigns that bring real leads, not just clicks. Keyword research, ad copywriting, and ongoing optimization — from RM 500/month.",
+                        "link": { "url": "https://wa.me/601161579394?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Google%20Ads%20management", "is_external": "on" },
+                        "title_size": "h3",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s04feat",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#f8f9fc",
+        "padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c04all",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w04lbl",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Why Choose Us",
+                "header_size": "p",
+                "align": "center",
+                "title_color": "#2563eb",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "typography_letter_spacing": { "unit": "px", "size": 1.5 },
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "10", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w04h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "What Every Project Includes",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#0f1f3d",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 38 },
+                "typography_font_weight": "700",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "14", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w04sub",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"text-align:center;color:#64748b;font-size:17px;max-width:600px;margin:0 auto 48px;\">Built-in features that give your business a competitive edge — no add-on fees, no surprises.</p>",
+                "align": "center"
+              },
+              "elements": []
+            },
+            {
+              "id": "s04inner1",
+              "elType": "section",
+              "isInner": true,
+              "settings": { "gap": "extended" },
+              "elements": [
+                {
+                  "id": "c04f1",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w04f1",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-mobile-alt", "library": "fa-solid" },
+                        "title_text": "📱  Mobile-Responsive Design",
+                        "description_text": "Looks great and works perfectly on every device — phone, tablet, or desktop.",
+                        "title_size": "h4",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c04f2",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w04f2",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fab fa-whatsapp", "library": "fa-brands" },
+                        "title_text": "💬  WhatsApp & Live Chat",
+                        "description_text": "Integrated WhatsApp and live chat so your customers can reach you instantly.",
+                        "title_size": "h4",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c04f3",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w04f3",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-chart-bar", "library": "fa-solid" },
+                        "title_text": "📊  Google & Facebook Analytics",
+                        "description_text": "Full tracking setup so you know exactly where your traffic and leads come from.",
+                        "title_size": "h4",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "s04inner2",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "gap": "extended",
+                "_margin": { "unit": "px", "top": "24", "right": "0", "bottom": "0", "left": "0", "isLinked": false }
+              },
+              "elements": [
+                {
+                  "id": "c04f4",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w04f4",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-search", "library": "fa-solid" },
+                        "title_text": "🔍  SEO-Optimized Content",
+                        "description_text": "On-page SEO baked in from day one — proper headings, meta tags, and site structure.",
+                        "title_size": "h4",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c04f5",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w04f5",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-lock", "library": "fa-solid" },
+                        "title_text": "🔒  Secure & Scalable",
+                        "description_text": "SSL certificate, reliable hosting, and infrastructure that grows with your business.",
+                        "title_size": "h4",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c04f6",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w04f6",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": { "value": "fas fa-bolt", "library": "fa-solid" },
+                        "title_text": "⚡  Fast Load Speed",
+                        "description_text": "Optimized for Core Web Vitals — fast mobile load speeds that Google rewards in rankings.",
+                        "title_size": "h4",
+                        "view": "default"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s05price",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c05all",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w05lbl",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Pricing",
+                "header_size": "p",
+                "align": "center",
+                "title_color": "#2563eb",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "10", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w05h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Transparent Pricing",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#0f1f3d",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 38 },
+                "typography_font_weight": "700",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "14", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w05sub",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"text-align:center;color:#64748b;font-size:17px;margin-bottom:40px;\">No hidden fees. No surprises. What you see is what you pay.</p>",
+                "align": "center"
+              },
+              "elements": []
+            },
+            {
+              "id": "w05html",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<style>.gp-wrap{font-family:'Inter',system-ui,sans-serif;max-width:1100px;margin:0 auto}.gp-cur-row{display:flex;justify-content:center;margin-bottom:32px}.gp-cur-toggle{display:flex;background:#f8f9fc;border:1px solid #e2e8f0;border-radius:20px;padding:3px}.gp-cur-toggle button{background:none;border:none;padding:6px 20px;border-radius:16px;font-size:13px;font-weight:600;cursor:pointer;color:#64748b;transition:all .2s}.gp-cur-toggle button.active{background:#0f1f3d;color:#fff}.gp-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}.gp-tab-btn{padding:10px 24px;border:2px solid #e2e8f0;border-radius:8px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;color:#64748b;transition:all .2s}.gp-tab-btn.active{background:#0f1f3d;color:#fff;border-color:#0f1f3d}.gp-panel{display:none}.gp-panel.active{display:block}.gp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.gp-grid.c2{grid-template-columns:repeat(2,1fr);max-width:780px;margin:0 auto}.gp-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:32px 28px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.06)}.gp-card.pop{border:2px solid #2563eb}.gp-badge{display:inline-block;background:#2563eb;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:14px}.gp-plan{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}.gp-name{font-size:20px;font-weight:700;color:#0f1f3d;margin-bottom:12px}.gp-amt{font-size:42px;font-weight:800;color:#0f1f3d;line-height:1;margin-bottom:4px}.gp-sym{font-size:20px;font-weight:700;vertical-align:middle}.gp-per{font-size:13px;color:#64748b;margin-bottom:24px}.gp-feat{list-style:none;padding:0;margin:0 0 28px;flex:1}.gp-feat li{font-size:14px;color:#1e293b;padding:7px 0;border-bottom:1px solid #f1f5f9;display:flex;align-items:flex-start;gap:8px}.gp-feat li::before{content:'✓';color:#25D366;font-weight:700;flex-shrink:0}.gp-note{font-size:12px;color:#94a3b8;text-align:center;margin-top:10px}.gp-btn{display:block;width:100%;padding:13px;background:#25D366;color:#fff;font-size:14px;font-weight:700;text-align:center;border-radius:8px;text-decoration:none;margin-top:auto;transition:background .2s}.gp-btn:hover{background:#1ea952}.gp-usd-note{text-align:center;font-size:12px;color:#94a3b8;margin-top:16px;display:none}@media(max-width:900px){.gp-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.gp-grid,.gp-grid.c2{grid-template-columns:1fr}}</style><div class='gp-wrap'><div class='gp-cur-row'><div class='gp-cur-toggle'><button class='active' id='gp-myr' onclick='gpCur(\"myr\")'>MYR</button><button id='gp-usd' onclick='gpCur(\"usd\")'>USD</button></div></div><div class='gp-tabs'><button class='gp-tab-btn active' onclick='gpTab(\"gp-web\",this)'>🌐 Web Design</button><button class='gp-tab-btn' onclick='gpTab(\"gp-eco\",this)'>🛒 E-commerce</button><button class='gp-tab-btn' onclick='gpTab(\"gp-ads\",this)'>📈 Google Ads</button></div><div class='gp-panel active' id='gp-web'><div class='gp-grid'><!-- ✏️ CARD 1: Edit price in data-myr and data-usd --><div class='gp-card'><div class='gp-plan'>Starter</div><div class='gp-name'>Landing Page</div><div class='gp-amt'><span class='gp-sym'>RM</span> <span class='gp-p' data-myr='590' data-usd='130'>590</span></div><div class='gp-per'>one-time</div><ul class='gp-feat'><li>1-page landing page</li><li>Mobile-responsive design</li><li>WhatsApp button integration</li><li>Basic SEO setup</li><li>Contact form</li><li>SSL certificate</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20web%20design%20package' target='_blank' class='gp-btn'>💬 WhatsApp to Order</a></div><!-- ✏️ CARD 2: Edit price in data-myr and data-usd --><div class='gp-card pop'><span class='gp-badge'>⭐ Most Popular</span><div class='gp-plan'>Basic</div><div class='gp-name'>Landing Page Plus</div><div class='gp-amt'><span class='gp-sym'>RM</span> <span class='gp-p' data-myr='1000' data-usd='220'>1,000</span></div><div class='gp-per'>one-time</div><ul class='gp-feat'><li>1-page with 5 sections</li><li>Mobile-responsive design</li><li>WhatsApp + live chat integration</li><li>Google Analytics setup</li><li>SEO-optimized content</li><li>SSL certificate</li><li>1 round of revisions</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Basic%20web%20design%20package' target='_blank' class='gp-btn'>💬 WhatsApp to Order</a></div><!-- ✏️ CARD 3: Edit price in data-myr and data-usd --><div class='gp-card'><div class='gp-plan'>Standard</div><div class='gp-name'>Corporate Website</div><div class='gp-amt'><span class='gp-sym'>RM</span> <span class='gp-p' data-myr='2500' data-usd='550'>2,500</span></div><div class='gp-per'>one-time</div><ul class='gp-feat'><li>5-page corporate website</li><li>Custom design &amp; branding</li><li>Mobile-responsive design</li><li>WhatsApp + live chat integration</li><li>Google &amp; Facebook Analytics</li><li>Full SEO optimization</li><li>SSL certificate</li><li>2 rounds of revisions</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Standard%20web%20design%20package' target='_blank' class='gp-btn'>💬 WhatsApp to Order</a></div></div><p class='gp-usd-note' id='gp-note'>*USD prices are approximate (1 MYR = 0.22 USD)</p></div><div class='gp-panel' id='gp-eco'><div class='gp-grid c2'><div class='gp-card pop'><span class='gp-badge'>⭐ Most Popular</span><div class='gp-plan'>Basic E-commerce</div><div class='gp-name'>Online Store</div><div class='gp-amt'><span class='gp-sym'>RM</span> <span class='gp-p' data-myr='5000' data-usd='1100'>5,000</span></div><div class='gp-per'>one-time</div><ul class='gp-feat'><li>Up to 10 pages</li><li>5 product uploads</li><li>Shopping cart &amp; checkout</li><li>Mobile-responsive design</li><li>Secure payment gateway</li><li>Google Analytics setup</li><li>SEO-optimized product pages</li><li>SSL certificate</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20E-commerce%20package' target='_blank' class='gp-btn'>💬 WhatsApp to Order</a></div><div class='gp-card'><div class='gp-plan'>Custom E-commerce</div><div class='gp-name'>Need More?</div><div class='gp-amt' style='font-size:28px;padding-top:8px;'>Let's Talk</div><div class='gp-per'>custom quote</div><ul class='gp-feat'><li>Unlimited products</li><li>Custom features &amp; integrations</li><li>Multi-language support</li><li>Advanced inventory management</li><li>Priority support</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20looking%20for%20a%20custom%20e-commerce%20solution' target='_blank' class='gp-btn'>💬 Get Custom Quote</a></div></div></div><div class='gp-panel' id='gp-ads'><div class='gp-grid c2'><div class='gp-card pop'><span class='gp-badge'>⭐ Most Popular</span><div class='gp-plan'>Starter Google Ads</div><div class='gp-name'>Search Campaign</div><div class='gp-amt'><span class='gp-sym'>RM</span> <span class='gp-p' data-myr='500' data-usd='110'>500</span></div><div class='gp-per'>/month management fee</div><ul class='gp-feat'><li>1 Google Search Campaign</li><li>Keyword research &amp; strategy</li><li>Ad copywriting &amp; design</li><li>A/B ad testing</li><li>Campaign optimization</li><li>Conversion tracking setup</li><li>Monthly performance report</li><li>WhatsApp support</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20Google%20Ads%20Starter%20package' target='_blank' class='gp-btn'>💬 WhatsApp to Start</a><p class='gp-note'>*Ad spend budget billed separately by Google</p></div><div class='gp-card'><div class='gp-plan'>Advanced Google Ads</div><div class='gp-name'>Multi-Campaign</div><div class='gp-amt'><span class='gp-sym'>RM</span> <span class='gp-p' data-myr='699' data-usd='154'>699</span></div><div class='gp-per'>/month management fee</div><ul class='gp-feat'><li>Up to 3 campaigns</li><li>Search + Display + Remarketing</li><li>Advanced audience targeting</li><li>Remarketing campaigns</li><li>Landing page optimization</li><li>Weekly reporting</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20a%20custom%20Google%20Ads%20plan' target='_blank' class='gp-btn'>💬 Get Custom Quote</a></div></div></div></div><script>(function(){function gpTab(id,btn){document.querySelectorAll('.gp-panel').forEach(function(p){p.classList.remove('active')});document.querySelectorAll('.gp-tab-btn').forEach(function(b){b.classList.remove('active')});document.getElementById(id).classList.add('active');btn.classList.add('active')}function gpCur(cur){var isMyr=cur==='myr';document.getElementById('gp-myr').classList.toggle('active',isMyr);document.getElementById('gp-usd').classList.toggle('active',!isMyr);document.querySelectorAll('.gp-p[data-myr]').forEach(function(el){el.textContent=Number(isMyr?el.dataset.myr:el.dataset.usd).toLocaleString()});document.querySelectorAll('.gp-sym').forEach(function(el){el.textContent=isMyr?'RM':'$'});var note=document.getElementById('gp-note');if(note)note.style.display=isMyr?'none':'block'}window.gpTab=gpTab;window.gpCur=gpCur})();</script>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s06port",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#0f1f3d",
+        "padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c06all",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w06lbl",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Our Work",
+                "header_size": "p",
+                "align": "center",
+                "title_color": "#93c5fd",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "10", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w06h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Projects We're Proud Of",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 38 },
+                "typography_font_weight": "700",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "14", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w06sub",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"text-align:center;color:#94a3b8;font-size:16px;margin-bottom:48px;\">Websites and campaigns delivered for clients across Malaysia — from startups to established businesses.</p>",
+                "align": "center"
+              },
+              "elements": []
+            },
+            {
+              "id": "s06inner",
+              "elType": "section",
+              "isInner": true,
+              "settings": { "gap": "extended" },
+              "elements": [
+                {
+                  "id": "c06p1",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w06ib1",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2025/09/Chillhub-1024x1024.png", "id": "" },
+                        "title_text": "Chillhub",
+                        "description_text": "ERP / SaaS System",
+                        "link_to": "custom",
+                        "link": { "url": "https://chillhub.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "w06ib4",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2026/04/kalt.webp", "id": "" },
+                        "title_text": "Kalt",
+                        "description_text": "Product / E-commerce",
+                        "link_to": "custom",
+                        "link": { "url": "https://kalt.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "w06ib7",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2025/09/Leaking-Guy-1024x1024.png", "id": "" },
+                        "title_text": "Leaking Guy",
+                        "description_text": "Plumbing Services",
+                        "link_to": "custom",
+                        "link": { "url": "https://leakingguy.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c06p2",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w06ib2",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2025/09/Forbes-Electronic-1024x1024.png", "id": "" },
+                        "title_text": "Forbes Electronics",
+                        "description_text": "Manufacturers",
+                        "link_to": "custom",
+                        "link": { "url": "https://forbes.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "w06ib5",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2025/09/Ban-Leng-1024x1024.png", "id": "" },
+                        "title_text": "Ban Leng Air Cond",
+                        "description_text": "Services / E-commerce",
+                        "link_to": "custom",
+                        "link": { "url": "https://banleng.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "w06ib8",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2026/04/aurum-suite.webp", "id": "" },
+                        "title_text": "Aurum Suite",
+                        "description_text": "Property",
+                        "link_to": "custom",
+                        "link": { "url": "https://aurumsuite.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c06p3",
+                  "elType": "column",
+                  "settings": { "_column_size": 33 },
+                  "elements": [
+                    {
+                      "id": "w06ib3",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2025/09/CT-Firstrade-1024x1024.png", "id": "" },
+                        "title_text": "C&T Firstrate",
+                        "description_text": "Financial / Loans",
+                        "link_to": "custom",
+                        "link": { "url": "https://ctfirstrate.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "w06ib6",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2025/09/CTITHUB-1024x1024.png", "id": "" },
+                        "title_text": "CTIT Hub",
+                        "description_text": "IT Services",
+                        "link_to": "custom",
+                        "link": { "url": "https://ctithub.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "w06ib9",
+                      "elType": "widget",
+                      "widgetType": "image-box",
+                      "settings": {
+                        "image": { "url": "https://theguruboss.com/wp-content/uploads/2026/04/capital.webp", "id": "" },
+                        "title_text": "DMACE Capital",
+                        "description_text": "Finance",
+                        "link_to": "custom",
+                        "link": { "url": "https://dmace.com.my", "is_external": "on" },
+                        "position": "top",
+                        "title_size": "h4"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s07gads",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c07left",
+          "elType": "column",
+          "settings": { "_column_size": 60 },
+          "elements": [
+            {
+              "id": "w07lbl",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Google Ads Management",
+                "header_size": "p",
+                "title_color": "#2563eb",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "10", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w07h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Grow Beyond Your Website",
+                "header_size": "h2",
+                "title_color": "#0f1f3d",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 34 },
+                "typography_font_weight": "700",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "16", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w07body",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"color:#64748b;font-size:16px;margin-bottom:20px;\">Having a website is just the first step. Google Ads puts your business in front of people who are actively searching for what you offer — right now, today.</p><ul style=\"list-style:none;padding:0;margin:0 0 28px;\"><li style=\"padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:15px;\">🔑 <strong>Keyword Research</strong> — We find the exact search terms your customers use.</li><li style=\"padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:15px;\">📝 <strong>Ad Copywriting &amp; Design</strong> — Compelling ads written to get clicks from qualified buyers.</li><li style=\"padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:15px;\">🧪 <strong>A/B Testing</strong> — We test multiple ad variants to continuously improve click-through rate.</li><li style=\"padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:15px;\">⚙️ <strong>Campaign Optimization</strong> — Ongoing bid management to lower your cost per lead.</li><li style=\"padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:15px;\">📈 <strong>Content Strategy</strong> — We align your ad messaging with landing pages for higher conversion.</li><li style=\"padding:10px 0;font-size:15px;\">🎯 <strong>Conversion Tracking</strong> — Full tracking setup so you know which ads generate leads.</li></ul>"
+              },
+              "elements": []
+            },
+            {
+              "id": "w07btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "💬 Let's Talk Google Ads",
+                "link": { "url": "https://wa.me/601161579394?text=Hi%2C%20I%20want%20to%20discuss%20Google%20Ads%20for%20my%20business", "is_external": "on" },
+                "background_color": "#25D366",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "typography_font_size": { "unit": "px", "size": 15 },
+                "typography_font_weight": "600"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "c07right",
+          "elType": "column",
+          "settings": { "_column_size": 40 },
+          "elements": [
+            {
+              "id": "w07card",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<div style=\"background:#f8f9fc;border:1px solid #e2e8f0;border-radius:12px;padding:32px 28px;font-family:'Inter',system-ui,sans-serif;\"><p style=\"font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px;\">Starter Package</p><div style=\"font-size:42px;font-weight:800;color:#0f1f3d;line-height:1;margin-bottom:4px;\">RM 500</div><div style=\"font-size:13px;color:#64748b;margin-bottom:24px;\">/month management fee</div><ul style=\"list-style:none;padding:0;margin:0 0 24px;\"><li style=\"padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#1e293b;\">✓ 1 Google Search Campaign</li><li style=\"padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#1e293b;\">✓ Keyword research &amp; setup</li><li style=\"padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#1e293b;\">✓ Ad copywriting</li><li style=\"padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#1e293b;\">✓ Monthly optimization</li><li style=\"padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#1e293b;\">✓ Conversion tracking</li><li style=\"padding:7px 0;font-size:14px;color:#1e293b;\">✓ Monthly report via WhatsApp</li></ul><a href='https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Google%20Ads%20Starter%20package%20(RM%20500%2Fmo)' target='_blank' style=\"display:block;width:100%;padding:13px;background:#25D366;color:#fff;font-size:14px;font-weight:700;text-align:center;border-radius:8px;text-decoration:none;\">💬 Get Started</a><p style=\"font-size:12px;color:#94a3b8;text-align:center;margin-top:10px;\">*Ad spend billed separately by Google</p></div>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s08faq",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#f8f9fc",
+        "padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c08all",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w08lbl",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "FAQ",
+                "header_size": "p",
+                "align": "center",
+                "title_color": "#2563eb",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 13 },
+                "typography_font_weight": "600",
+                "typography_text_transform": "uppercase",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "10", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w08h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Frequently Asked Questions",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#0f1f3d",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 38 },
+                "typography_font_weight": "700",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "14", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w08sub",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"text-align:center;color:#64748b;font-size:17px;margin-bottom:48px;\">Everything you need to know before getting started. Still have questions? Chat us on WhatsApp.</p>",
+                "align": "center"
+              },
+              "elements": []
+            },
+            {
+              "id": "w08acc",
+              "elType": "widget",
+              "widgetType": "accordion",
+              "settings": {
+                "tabs": [
+                  {
+                    "_id": "faq1",
+                    "tab_title": "How much does a website cost in Malaysia?",
+                    "tab_content": "Our web design packages start from <strong>RM 590</strong> for a landing page, RM 1,000 for a full landing page with 5 sections, and RM 2,500 for a 5-page corporate website. E-commerce stores start from RM 5,000. All prices are one-time fees with no hidden charges."
+                  },
+                  {
+                    "_id": "faq2",
+                    "tab_title": "How long does it take to build a website?",
+                    "tab_content": "A landing page typically takes <strong>3–7 working days</strong>. A corporate website takes 2–3 weeks. E-commerce stores take 3–5 weeks depending on the number of products. Timeline starts once we receive all required content (logo, photos, text) from you."
+                  },
+                  {
+                    "_id": "faq3",
+                    "tab_title": "Do you serve clients outside Malaysia?",
+                    "tab_content": "Yes — we work with clients worldwide. For international clients, we price in <strong>USD</strong>. Payment can be made via international bank transfer or PayPal. All communication is via WhatsApp or email."
+                  },
+                  {
+                    "_id": "faq4",
+                    "tab_title": "What is included in Google Ads management?",
+                    "tab_content": "Our <strong>RM 500/month management fee</strong> covers: keyword research, ad copywriting, campaign setup, ongoing optimization, A/B testing, conversion tracking, and monthly WhatsApp reports. Your Google Ads budget (what you pay Google for clicks) is separate — we recommend starting with RM 500–1,000/month ad spend."
+                  },
+                  {
+                    "_id": "faq5",
+                    "tab_title": "Are your websites SEO-optimized?",
+                    "tab_content": "Yes. Every website we build includes <strong>on-page SEO</strong> as standard: proper heading structure (H1/H2/H3), meta title and description, image alt tags, mobile-responsive design, fast load speed, and Google Analytics integration."
+                  },
+                  {
+                    "_id": "faq6",
+                    "tab_title": "Do you offer website maintenance after launch?",
+                    "tab_content": "Yes. We offer post-launch support for content updates, plugin updates, and minor design changes. Chat us on WhatsApp and we'll discuss your maintenance needs. Most small updates are done within 1–2 working days."
+                  },
+                  {
+                    "_id": "faq7",
+                    "tab_title": "Which areas do you serve?",
+                    "tab_content": "We serve clients <strong>across Malaysia</strong> — Kuala Lumpur, Selangor, Penang, Kedah, Perak, and more. We also work with international clients worldwide. All consultations are done 100% online."
+                  },
+                  {
+                    "_id": "faq8",
+                    "tab_title": "Can I see examples of your work?",
+                    "tab_content": "Yes — our portfolio section shows 9+ completed projects including Chillhub, Kalt, Ban Leng Air Cond, Forbes Electronics, and more. Each card links directly to the live website."
+                  }
+                ],
+                "active_item": 1
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "s09cta",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#2563eb",
+        "padding": { "unit": "px", "top": "80", "right": "0", "bottom": "80", "left": "0", "isLinked": false }
+      },
+      "elements": [
+        {
+          "id": "c09all",
+          "elType": "column",
+          "settings": { "_column_size": 100 },
+          "elements": [
+            {
+              "id": "w09h2",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Ready to grow your business?",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#ffffff",
+                "typography_typography": "custom",
+                "typography_font_size": { "unit": "px", "size": 38 },
+                "typography_font_weight": "700",
+                "_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "14", "left": "0", "isLinked": false }
+              },
+              "elements": []
+            },
+            {
+              "id": "w09sub",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style=\"text-align:center;color:rgba(255,255,255,0.85);font-size:18px;margin-bottom:36px;\">Chat with us on WhatsApp — no forms, no waiting.</p>",
+                "align": "center"
+              },
+              "elements": []
+            },
+            {
+              "id": "w09btn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "💬 Start on WhatsApp",
+                "link": { "url": "https://wa.me/601161579394", "is_external": "on" },
+                "align": "center",
+                "background_color": "#25D366",
+                "border_radius": { "unit": "px", "top": "8", "right": "8", "bottom": "8", "left": "8", "isLinked": true },
+                "typography_font_size": { "unit": "px", "size": 16 },
+                "typography_font_weight": "700",
+                "padding": { "unit": "px", "top": "16", "right": "36", "bottom": "16", "left": "36", "isLinked": false }
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+
+  ],
+  "page_settings": {
+    "hide_title": "yes"
+  }
+}
