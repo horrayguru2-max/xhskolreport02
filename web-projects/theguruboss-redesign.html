@@ -582,6 +582,87 @@
 
     @media (max-width: 900px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) { .portfolio-grid { grid-template-columns: 1fr; } }
+
+    /* === GOOGLE ADS SECTION === */
+    .google-ads { background: var(--bg-a); }
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 64px;
+      align-items: start;
+    }
+    .split-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin: 24px 0 32px; }
+    .split-features li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--text); }
+    .split-features li span:first-child { font-size: 20px; flex-shrink: 0; }
+    .split-card {
+      background: var(--bg-b);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: sticky;
+      top: 90px;
+    }
+    .split-card-price { font-size: 36px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .split-card-period { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    /* === FAQ === */
+    .faq { background: var(--bg-b); }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--bg-a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+    .faq-question:hover { background: var(--bg-b); }
+    .faq-icon {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+
+    /* === CTA BANNER === */
+    .cta-banner {
+      background: var(--accent);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .cta-banner h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .cta-banner p { font-size: 18px; color: rgba(255,255,255,0.85); margin-bottom: 36px; }
+
+    @media (max-width: 900px) {
+      .split-layout { grid-template-columns: 1fr; }
+      .split-card { position: static; }
+    }
   </style>
 </head>
 <body>
@@ -659,6 +740,22 @@
     // Show/hide USD disclaimer
     var note = document.getElementById('currency-note');
     if (note) note.style.display = isMyr ? 'none' : 'block';
+  }
+
+  /* === FAQ ACCORDION === */
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(function(el) {
+      el.classList.remove('open');
+      el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+    // Open clicked (if it was closed)
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
   }
 </script>
 
@@ -1075,5 +1172,129 @@
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- GOOGLE ADS -->
+<section class="google-ads" id="google-ads">
+  <div class="container">
+    <div class="split-layout">
+      <div>
+        <p class="section-label">Google Ads Management</p>
+        <h2 class="section-title">Grow Beyond Your Website</h2>
+        <p class="section-sub" style="margin-bottom:16px;">Having a website is just the first step. Google Ads puts your business in front of people who are actively searching for what you offer — right now, today.</p>
+        <ul class="split-features">
+          <li><span>🔑</span><span><strong>Keyword Research</strong> — We find the exact search terms your customers use to find businesses like yours.</span></li>
+          <li><span>📝</span><span><strong>Ad Copywriting & Design</strong> — Compelling ads written to get clicks from qualified buyers, not just browsers.</span></li>
+          <li><span>🧪</span><span><strong>A/B Testing</strong> — We test multiple ad variants to continuously improve your click-through rate.</span></li>
+          <li><span>⚙️</span><span><strong>Campaign Optimization</strong> — Ongoing bid management and optimization to lower your cost per lead.</span></li>
+          <li><span>📈</span><span><strong>Content Strategy Planning</strong> — We align your ad messaging with your landing page for higher conversion.</span></li>
+          <li><span>🎯</span><span><strong>Conversion Tracking</strong> — Full tracking setup so you know exactly which ads are generating leads.</span></li>
+        </ul>
+        <a href="https://wa.me/601161579394?text=Hi%2C%20I%20want%20to%20discuss%20Google%20Ads%20for%20my%20business" target="_blank" rel="noopener" class="btn btn-wa">💬 Let's Talk Google Ads</a>
+      </div>
+      <div class="split-card">
+        <p class="price-plan">Starter Package</p>
+        <div class="split-card-price"><span class="price-sym currency-prefix">RM </span><span class="price" data-myr="500" data-usd="110">500</span></div>
+        <div class="split-card-period">/month management fee</div>
+        <ul class="price-features">
+          <li>1 Google Search Campaign</li>
+          <li>Keyword research & setup</li>
+          <li>Ad copywriting</li>
+          <li>Monthly optimization</li>
+          <li>Conversion tracking</li>
+          <li>Monthly report via WhatsApp</li>
+        </ul>
+        <a href="https://wa.me/601161579394?text=Hi%2C%20I%27m%20interested%20in%20the%20Google%20Ads%20Starter%20package%20(RM%20500%2Fmo)" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;margin-top:8px;">💬 Get Started</a>
+        <p class="price-note" style="margin-top:12px;">*Ad spend budget billed separately by Google. We recommend starting with RM 500–1,000/month ad budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label">FAQ</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Everything you need to know before getting started. Still have questions? Chat us on WhatsApp.</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          How much does a website cost in Malaysia?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Our web design packages start from <strong>RM 590</strong> for a landing page, RM 1,000 for a full landing page with 5 sections, and RM 2,500 for a 5-page corporate website. E-commerce stores start from RM 5,000. All prices are one-time fees with no hidden charges.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          How long does it take to build a website?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">A landing page typically takes <strong>3–7 working days</strong>. A corporate website takes 2–3 weeks. E-commerce stores take 3–5 weeks depending on the number of products. Timeline starts once we receive all required content (logo, photos, text) from you.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          Do you serve clients outside Malaysia?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes — we work with clients worldwide. For international clients, we price in <strong>USD</strong> (use the toggle at the top of this page to view USD pricing). Payment can be made via international bank transfer or PayPal. All communication is via WhatsApp or email.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          What is included in Google Ads management?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Our <strong>RM 500/month management fee</strong> covers: keyword research, ad copywriting, campaign setup, ongoing optimization, A/B testing, conversion tracking, and monthly WhatsApp reports. Your Google Ads budget (what you pay Google for clicks) is separate — we recommend starting with RM 500–1,000/month ad spend.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          Are your websites SEO-optimized?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes. Every website we build includes <strong>on-page SEO</strong> as standard: proper heading structure (H1/H2/H3), meta title and description, image alt tags, mobile-responsive design, fast load speed, and Google Analytics integration. For additional SEO content (blog posts, location pages), this can be quoted separately.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          Do you offer website maintenance after launch?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes. We offer post-launch support for content updates, plugin updates, and minor design changes. Chat us on WhatsApp and we'll discuss your maintenance needs and quote accordingly. Most small updates are done within 1–2 working days.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          Which areas do you serve?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">We're based in <strong>Penang, Malaysia</strong> and serve clients across Penang, Kedah, Perak, Kuala Lumpur, Selangor, and nationwide Malaysia. We also work with international clients remotely. All project communication is handled online — location is not a barrier.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
+          Can I see examples of your work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Absolutely — scroll up to the <a href="#portfolio" style="color:var(--accent);">Our Work</a> section above to see our portfolio of 9+ completed projects, including Chillhub, Kalt, Ban Leng Air Cond, Forbes Electronics, and more. You can click each project to visit the live site.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to grow your business online?</h2>
+    <p>Chat with us on WhatsApp — no forms, no waiting, no hard sell.</p>
+    <a href="https://wa.me/601161579394" target="_blank" rel="noopener" class="btn" style="background:#ffffff;color:#2563eb;font-size:17px;padding:16px 36px;">💬 Start on WhatsApp</a>
   </div>
 </section>
