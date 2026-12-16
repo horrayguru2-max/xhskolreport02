@@ -1,0 +1,13 @@
+{
+  "name": "ginn-expense-app",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node build.js",
+    "serve": "node serve.js",
+    "e2e": "node build.js && node --test --test-concurrency=2 e2e/*.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}
